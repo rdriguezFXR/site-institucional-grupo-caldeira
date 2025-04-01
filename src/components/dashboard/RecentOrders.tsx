@@ -1,5 +1,6 @@
 
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { 
   Table, 
   TableBody, 
@@ -26,7 +27,7 @@ import {
 } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Eye, MoreVertical } from 'lucide-react';
+import { Eye, MoreVertical, ExternalLink } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 interface Order {
@@ -111,6 +112,10 @@ const RecentOrders: React.FC<RecentOrdersProps> = ({ isAdmin = false }) => {
     });
   };
 
+  const getOrderIdNumber = (orderId: string) => {
+    return orderId.replace('#ORD-', '');
+  };
+
   return (
     <>
       <Card className="bg-caldeira-900 border-gold-500/10">
@@ -154,11 +159,23 @@ const RecentOrders: React.FC<RecentOrdersProps> = ({ isAdmin = false }) => {
                       <DropdownMenuContent align="end" className="bg-caldeira-800 border-gold-500/20">
                         <DropdownMenuLabel>Ações</DropdownMenuLabel>
                         <DropdownMenuSeparator className="bg-gold-500/10" />
+                        
+                        {!isAdmin && (
+                          <DropdownMenuItem 
+                            asChild
+                            className="text-gray-200 focus:text-white focus:bg-caldeira-700"
+                          >
+                            <Link to={`/dashboard/pedido/${getOrderIdNumber(order.id)}`}>
+                              <ExternalLink className="w-4 h-4 mr-2" /> Ver página completa
+                            </Link>
+                          </DropdownMenuItem>
+                        )}
+                        
                         <DropdownMenuItem 
                           className="text-gray-200 focus:text-white focus:bg-caldeira-700"
                           onClick={() => viewOrderDetails(order)}
                         >
-                          <Eye className="w-4 h-4 mr-2" /> Ver detalhes
+                          <Eye className="w-4 h-4 mr-2" /> Ver detalhes rápidos
                         </DropdownMenuItem>
                         
                         {isAdmin && (
@@ -270,6 +287,16 @@ const RecentOrders: React.FC<RecentOrdersProps> = ({ isAdmin = false }) => {
                   CEP: 00000-000
                 </p>
               </div>
+              
+              {!isAdmin && (
+                <div className="mt-4">
+                  <Button asChild className="w-full bg-gold-500 hover:bg-gold-600 text-black">
+                    <Link to={`/dashboard/pedido/${getOrderIdNumber(selectedOrder.id)}`}>
+                      Ver Página Completa do Pedido
+                    </Link>
+                  </Button>
+                </div>
+              )}
             </div>
           )}
         </DialogContent>

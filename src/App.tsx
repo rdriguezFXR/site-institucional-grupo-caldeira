@@ -15,6 +15,7 @@ import Login from "./pages/Login";
 import AdminLogin from "./pages/AdminLogin";
 import Dashboard from "./pages/Dashboard";
 import AdminDashboard from "./pages/AdminDashboard";
+import OrderDetail from "./pages/OrderDetail";
 
 const queryClient = new QueryClient();
 
@@ -39,6 +40,7 @@ const App = () => (
             
             {/* User Dashboard */}
             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/dashboard/pedido/:orderId" element={<OrderDetail />} />
             <Route path="/dashboard/*" element={<Dashboard />} />
             
             {/* Admin Dashboard */}
