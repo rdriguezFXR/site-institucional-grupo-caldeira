@@ -107,4 +107,56 @@
   .gold-accent {
     @apply bg-gold-500;
   }
+  
+  /* Animações para o background da Home */
+  .floating-particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+  }
+  
+  .particle {
+    position: absolute;
+    background-color: rgba(209, 159, 51, 0.15);
+    border-radius: 50%;
+    animation-name: float-particle;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+  
+  @keyframes float-particle {
+    0% {
+      transform: translateY(0) translateX(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-20px) translateX(10px) rotate(180deg);
+    }
+    100% {
+      transform: translateY(0) translateX(0) rotate(360deg);
+    }
+  }
+  
+  /* Animação de gradiente sutil para o fundo */
+  .animated-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(-45deg, rgba(255,255,255,1) 0%, rgba(250,250,250,1) 25%, rgba(255,253,240,1) 50%, rgba(252,249,237,1) 75%, rgba(255,255,255,1) 100%);
+    background-size: 400% 400%;
+    animation: gradient-shift 15s ease infinite;
+    z-index: -1;
+  }
+  
+  @keyframes gradient-shift {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
 }

@@ -8,6 +8,7 @@ import Companies from '../components/home/Companies';
 import Process from '../components/home/Process';
 import CallToAction from '../components/home/CallToAction';
 import Chatbot from '../components/chatbot/Chatbot';
+import BackgroundAnimation from '../components/home/BackgroundAnimation';
 
 const Index = () => {
   useEffect(() => {
@@ -16,9 +17,11 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="flex flex-col min-h-screen bg-black">
+    <div className="flex flex-col min-h-screen bg-white relative">
+      <div className="animated-bg"></div>
+      <BackgroundAnimation />
       <Header />
-      <main className="flex-grow">
+      <main className="flex-grow relative z-10">
         <Hero />
         <Features />
         <Companies />
