@@ -1,135 +1,201 @@
 
 import { useEffect, useState } from 'react';
-import { Navigate } from 'react-router-dom';
-import Sidebar from '../components/dashboard/Sidebar';
+import { useNavigate } from 'react-router-dom';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import DashboardStats from '../components/dashboard/DashboardStats';
 import RecentOrders from '../components/dashboard/RecentOrders';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { format } from 'date-fns';
+import UserOrderProcess from '../components/dashboard/UserOrderProcess';
+import UserPaymentInfo from '../components/dashboard/UserPaymentInfo';
+import UserUpcomingProducts from '../components/dashboard/UserUpcomingProducts';
+import Sidebar from '../components/dashboard/Sidebar';
+import { useToast } from '@/hooks/use-toast';
+
+// Mock data - em produção, isso viria do Supabase
+const mockUserData = {
+  name: 'Usuário Teste',
+  email: 'usuario@teste.com',
+  orders: [
+    {
+      id: 'ORD-1234',
+      date: '15/05/2023',
+      status: 'entregue',
+      total: 350.99,
+      items: [
+        { name: 'Shampoo Dubai', quantity: 2, price: 125.50 },
+        { name: 'Condicionador Dubai', quantity: 1, price: 99.99 }
+      ],
+      shippingDate: '20/05/2023',
+      deliveryDate: '28/05/2023'
+    },
+    {
+      id: 'ORD-1235',
+      date: '10/06/2023',
+      status: 'enviado',
+      total: 420.50,
+      items: [
+        { name: 'Kit Agora Sou', quantity: 1, price: 420.50 }
+      ],
+      shippingDate: '15/06/2023'
+    },
+    {
+      id: 'ORD-1236',
+      date: '02/07/2023',
+      status: 'processando',
+      total: 550.00,
+      items: [
+        { name: 'Bicosmético Facial Kit', quantity: 1, price: 350.00 },
+        { name: 'Sérum Like Facial', quantity: 1, price: 200.00 }
+      ]
+    }
+  ],
+  payments: [
+    {
+      id: 'PAY-1234',
+      orderId: 'ORD-1234',
+      status: 'aprovado',
+      method: 'Cartão de Crédito',
+      date: '15/05/2023',
+      amount: 350.99
+    },
+    {
+      id: 'PAY-1235',
+      orderId: 'ORD-1235',
+      status: 'aprovado',
+      method: 'Boleto Bancário',
+      date: '10/06/2023',
+      amount: 420.50
+    },
+    {
+      id: 'PAY-1236',
+      orderId: 'ORD-1236',
+      status: 'pendente',
+      method: 'Pix',
+      amount: 550.00
+    }
+  ],
+  upcomingLaunches: [
+    {
+      id: 'LAUNCH-1',
+      name: 'Nova Linha Dubai',
+      description: 'Lançamento da nova linha de produtos Dubai para cabelos cacheados',
+      date: '15/08/2023',
+      image: '/placeholder.svg'
+    },
+    {
+      id: 'LAUNCH-2',
+      name: 'Kit Like Premium',
+      description: 'Kit completo com todos os produtos da linha Like',
+      date: '01/09/2023',
+      image: '/placeholder.svg'
+    }
+  ]
+};
 
 const Dashboard = () => {
-  const [userRole, setUserRole] = useState<string | null>(null);
-  const [userName, setUserName] = useState<string>('Revendedor');
-  const [lastLogin, setLastLogin] = useState<Date>(new Date());
-  
+  const navigate = useNavigate();
+  const { toast } = useToast();
+  const [user, setUser] = useState<any>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
   useEffect(() => {
-    // In a real application, this would come from an authentication context
-    const role = localStorage.getItem('userRole');
-    setUserRole(role);
+    window.scrollTo(0, 0);
     document.title = 'Dashboard - Grupo Caldeira';
+
+    // Verificar se o usuário está autenticado
+    const userRole = localStorage.getItem('userRole');
     
-    // Simulando dados do usuário
-    setUserName('Maria Silva');
-    setLastLogin(new Date());
-  }, []);
+    if (!userRole) {
+      toast({
+        title: "Acesso Negado",
+        description: "Você precisa estar logado para acessar esta página.",
+        variant: "destructive"
+      });
+      navigate('/login');
+      return;
+    }
 
-  // Redirect if not logged in
-  if (userRole === null) {
-    return <Navigate to="/login" />;
-  }
+    // Simular carregamento de dados do usuário
+    // Em produção, isso seria uma chamada para o Supabase
+    setTimeout(() => {
+      setUser(mockUserData);
+      setIsLoading(false);
+    }, 1000);
+  }, [navigate, toast]);
 
-  return (
-    <div className="flex h-screen bg-black">
-      <Sidebar isAdmin={false} />
-      
-      <main className="flex-1 overflow-y-auto bg-caldeira-950 p-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
-            <div>
-              <h1 className="text-2xl font-bold text-white">Olá, {userName}</h1>
-              <p className="text-gray-400">
-                Último acesso: {format(lastLogin, "dd/MM/yyyy 'às' HH:mm")}
-              </p>
-            </div>
-            
-            <Card className="mt-4 md:mt-0 bg-caldeira-900 border-gold-500/10 w-full md:w-auto">
-              <CardContent className="p-4">
-                <p className="text-sm text-gray-400">Seu ID de Revendedor</p>
-                <p className="text-xl font-bold text-gold-500">#RV-5421</p>
-              </CardContent>
-            </Card>
-          </div>
-          
-          <DashboardStats isAdmin={false} />
-          
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-8">
-            <Card className="bg-caldeira-900 border-gold-500/10 lg:col-span-2">
-              <CardHeader>
-                <CardTitle>Status de Pagamentos</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center p-3 bg-caldeira-800 rounded-md">
-                    <div>
-                      <p className="font-medium text-white">Pagamento de Abril</p>
-                      <p className="text-sm text-gray-400">Fatura #INV-2023-04</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="font-bold text-gold-500">R$ 1.250,00</p>
-                      <p className="text-sm text-green-500">Pago em 05/04/2023</p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex justify-between items-center p-3 bg-caldeira-800 rounded-md">
-                    <div>
-                      <p className="font-medium text-white">Pagamento de Maio</p>
-                      <p className="text-sm text-gray-400">Fatura #INV-2023-05</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="font-bold text-gold-500">R$ 1.450,00</p>
-                      <p className="text-sm text-yellow-500">Pendente - Vencimento 15/05/2023</p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex justify-between items-center p-3 bg-caldeira-800 rounded-md">
-                    <div>
-                      <p className="font-medium text-white">Pagamento de Junho</p>
-                      <p className="text-sm text-gray-400">Fatura #INV-2023-06</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="font-bold text-gold-500">R$ 1.350,00</p>
-                      <p className="text-sm text-gray-400">Aguardando - Vencimento 15/06/2023</p>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-            
-            <Card className="bg-caldeira-900 border-gold-500/10">
-              <CardHeader>
-                <CardTitle>Próximos Lançamentos</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <div className="p-3 bg-caldeira-800 rounded-md">
-                    <p className="font-medium text-white">Shampoo Nutritivo</p>
-                    <p className="text-sm text-gray-400 mt-1">Lançamento em 20/05/2023</p>
-                    <div className="mt-2 flex items-center">
-                      <div className="bg-gold-500/20 text-gold-500 text-xs px-2 py-1 rounded">
-                        Pré-venda disponível
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <div className="p-3 bg-caldeira-800 rounded-md">
-                    <p className="font-medium text-white">Kit Rejuvenescedor</p>
-                    <p className="text-sm text-gray-400 mt-1">Lançamento em 10/06/2023</p>
-                    <div className="mt-2 flex items-center">
-                      <div className="bg-gray-700 text-gray-300 text-xs px-2 py-1 rounded">
-                        Em breve
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-          
-          <div className="mt-8">
-            <RecentOrders isAdmin={false} />
+  if (isLoading) {
+    return (
+      <div className="flex h-screen">
+        <Sidebar />
+        <div className="flex-1 p-8 flex items-center justify-center">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gold-500 mx-auto"></div>
+            <p className="mt-4 text-muted-foreground">Carregando informações...</p>
           </div>
         </div>
-      </main>
+      </div>
+    );
+  }
+
+  const latestOrder = user?.orders[0];
+
+  return (
+    <div className="flex h-screen">
+      <Sidebar />
+      <div className="flex-1 overflow-auto">
+        <div className="p-8">
+          <h1 className="text-3xl font-bold mb-1">Bem-vindo, {user?.name}</h1>
+          <p className="text-muted-foreground mb-8">
+            Veja suas informações e pedidos recentes
+          </p>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <DashboardStats 
+              totalOrders={user?.orders.length}
+              pendingOrders={user?.orders.filter(o => o.status === 'processando').length}
+              totalSpent={user?.orders.reduce((sum, order) => sum + order.total, 0)}
+            />
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            {latestOrder && (
+              <UserOrderProcess 
+                status={latestOrder.status}
+                orderDate={latestOrder.date}
+                shippingDate={latestOrder.shippingDate}
+                deliveryDate={latestOrder.deliveryDate}
+              />
+            )}
+            
+            {user?.payments[0] && (
+              <UserPaymentInfo 
+                status={user.payments[0].status}
+                method={user.payments[0].method}
+                date={user.payments[0].date}
+                amount={user.payments[0].amount}
+              />
+            )}
+          </div>
+
+          <Tabs defaultValue="orders">
+            <TabsList className="mb-6">
+              <TabsTrigger value="orders">Meus Pedidos</TabsTrigger>
+              <TabsTrigger value="launches">Lançamentos</TabsTrigger>
+            </TabsList>
+            
+            <TabsContent value="orders">
+              <RecentOrders 
+                orders={user?.orders} 
+                showDetails
+                onOrderClick={(orderId) => navigate(`/dashboard/pedido/${orderId}`)}
+              />
+            </TabsContent>
+            
+            <TabsContent value="launches">
+              <UserUpcomingProducts launches={user?.upcomingLaunches} />
+            </TabsContent>
+          </Tabs>
+        </div>
+      </div>
     </div>
   );
 };

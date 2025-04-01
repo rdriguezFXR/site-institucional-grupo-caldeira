@@ -1,272 +1,372 @@
 
 import { useEffect, useState } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
-import { 
-  ChevronLeft, 
-  Package, 
-  Truck, 
-  CheckCircle, 
-  Clock 
-} from 'lucide-react';
+import { useParams, useNavigate, Link } from 'react-router-dom';
+import { ArrowLeft, CalendarIcon, CreditCard, Package, Truck, ClipboardCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { 
-  Card, 
-  CardContent, 
-  CardHeader, 
-  CardTitle 
-} from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Separator } from '@/components/ui/separator';
 import Sidebar from '../components/dashboard/Sidebar';
+import UserOrderProcess from '../components/dashboard/UserOrderProcess';
+import { useToast } from '@/hooks/use-toast';
 
-interface OrderItem {
-  id: string;
-  product: string;
-  quantity: number;
-  price: string;
-}
-
-interface Order {
-  id: string;
-  date: string;
-  status: 'pendente' | 'processando' | 'enviado' | 'entregue' | 'cancelado';
-  paymentStatus: 'pago' | 'pendente' | 'cancelado';
-  paymentDate?: string;
-  items: OrderItem[];
-  total: string;
-  tracking?: string;
-  address: {
-    street: string;
-    number: string;
-    neighborhood: string;
-    city: string;
-    state: string;
-    zipCode: string;
-  };
-}
-
-const statusStyles = {
-  pendente: "bg-yellow-500/20 text-yellow-500 hover:bg-yellow-500/10",
-  processando: "bg-blue-500/20 text-blue-500 hover:bg-blue-500/10",
-  enviado: "bg-purple-500/20 text-purple-500 hover:bg-purple-500/10",
-  entregue: "bg-green-500/20 text-green-500 hover:bg-green-500/10",
-  cancelado: "bg-red-500/20 text-red-500 hover:bg-red-500/10",
-};
+// Mock data - em produção, isso viria do Supabase
+const mockOrders = [
+  {
+    id: 'ORD-1234',
+    date: '15/05/2023',
+    status: 'entregue',
+    customerName: 'Usuário Teste',
+    customerEmail: 'usuario@teste.com',
+    shippingAddress: {
+      street: 'Rua Exemplo, 123',
+      city: 'São Paulo',
+      state: 'SP',
+      zipcode: '01234-567'
+    },
+    items: [
+      { id: 'ITEM-1', name: 'Shampoo Dubai', quantity: 2, price: 125.50 },
+      { id: 'ITEM-2', name: 'Condicionador Dubai', quantity: 1, price: 99.99 }
+    ],
+    payment: {
+      method: 'Cartão de Crédito',
+      status: 'aprovado',
+      date: '15/05/2023'
+    },
+    shipping: {
+      method: 'Sedex',
+      trackingNumber: 'SX1234567890BR',
+      cost: 25.00,
+      estimatedDelivery: '25/05/2023',
+      shippingDate: '20/05/2023',
+      deliveryDate: '28/05/2023'
+    },
+    subtotal: 350.99,
+    total: 375.99,
+    notes: 'Entrega realizada com sucesso.'
+  },
+  {
+    id: 'ORD-1235',
+    date: '10/06/2023',
+    status: 'enviado',
+    customerName: 'Usuário Teste',
+    customerEmail: 'usuario@teste.com',
+    shippingAddress: {
+      street: 'Rua Exemplo, 123',
+      city: 'São Paulo',
+      state: 'SP',
+      zipcode: '01234-567'
+    },
+    items: [
+      { id: 'ITEM-3', name: 'Kit Agora Sou', quantity: 1, price: 420.50 }
+    ],
+    payment: {
+      method: 'Boleto Bancário',
+      status: 'aprovado',
+      date: '10/06/2023'
+    },
+    shipping: {
+      method: 'PAC',
+      trackingNumber: 'PX9876543210BR',
+      cost: 18.00,
+      estimatedDelivery: '25/06/2023',
+      shippingDate: '15/06/2023'
+    },
+    subtotal: 420.50,
+    total: 438.50,
+    notes: 'Produto enviado, aguardando entrega.'
+  },
+  {
+    id: 'ORD-1236',
+    date: '02/07/2023',
+    status: 'processando',
+    customerName: 'Usuário Teste',
+    customerEmail: 'usuario@teste.com',
+    shippingAddress: {
+      street: 'Rua Exemplo, 123',
+      city: 'São Paulo',
+      state: 'SP',
+      zipcode: '01234-567'
+    },
+    items: [
+      { id: 'ITEM-4', name: 'Bicosmético Facial Kit', quantity: 1, price: 350.00 },
+      { id: 'ITEM-5', name: 'Sérum Like Facial', quantity: 1, price: 200.00 }
+    ],
+    payment: {
+      method: 'Pix',
+      status: 'pendente'
+    },
+    shipping: {
+      method: 'Sedex',
+      cost: 25.00,
+      estimatedDelivery: '10/07/2023'
+    },
+    subtotal: 550.00,
+    total: 575.00,
+    notes: 'Aguardando confirmação de pagamento.'
+  }
+];
 
 const OrderDetail = () => {
   const { orderId } = useParams<{ orderId: string }>();
-  const [order, setOrder] = useState<Order | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [userRole, setUserRole] = useState<string | null>(null);
+  const navigate = useNavigate();
+  const { toast } = useToast();
+  const [order, setOrder] = useState<any>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // In a real application, this would come from an authentication context
-    const role = localStorage.getItem('userRole');
-    setUserRole(role);
+    window.scrollTo(0, 0);
+    document.title = `Pedido ${orderId} - Grupo Caldeira`;
+
+    // Verificar se o usuário está autenticado
+    const userRole = localStorage.getItem('userRole');
     
-    // In a real application, this would be an API call
-    setTimeout(() => {
-      setOrder({
-        id: orderId || "#ORD-1234",
-        date: "12/05/2023",
-        status: "enviado",
-        paymentStatus: "pago",
-        paymentDate: "10/05/2023",
-        items: [
-          {
-            id: "ITEM-1",
-            product: "Shampoo Fortalecedor 300ml",
-            quantity: 2,
-            price: "R$ 75,00"
-          },
-          {
-            id: "ITEM-2",
-            product: "Condicionador Nutritivo 250ml",
-            quantity: 1,
-            price: "R$ 65,00"
-          }
-        ],
-        total: "R$ 215,00",
-        tracking: "BR123456789",
-        address: {
-          street: "Rua Exemplo",
-          number: "123",
-          neighborhood: "Centro",
-          city: "São Paulo",
-          state: "SP",
-          zipCode: "00000-000"
-        }
+    if (!userRole) {
+      toast({
+        title: "Acesso Negado",
+        description: "Você precisa estar logado para acessar esta página.",
+        variant: "destructive"
       });
-      setLoading(false);
-      document.title = `Pedido ${orderId} - Grupo Caldeira`;
+      navigate('/login');
+      return;
+    }
+
+    // Simular carregamento de dados do pedido
+    // Em produção, isso seria uma chamada para o Supabase
+    setTimeout(() => {
+      const foundOrder = mockOrders.find(o => o.id === orderId);
+      
+      if (foundOrder) {
+        setOrder(foundOrder);
+      } else {
+        toast({
+          title: "Pedido não encontrado",
+          description: "O pedido solicitado não foi encontrado.",
+          variant: "destructive"
+        });
+        navigate('/dashboard');
+      }
+      
+      setIsLoading(false);
     }, 1000);
-  }, [orderId]);
-  
-  // Redirect if not logged in
-  if (userRole === null) {
-    return <Navigate to="/login" />;
+  }, [orderId, navigate, toast]);
+
+  if (isLoading) {
+    return (
+      <div className="flex h-screen">
+        <Sidebar />
+        <div className="flex-1 p-8 flex items-center justify-center">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gold-500 mx-auto"></div>
+            <p className="mt-4 text-muted-foreground">Carregando informações do pedido...</p>
+          </div>
+        </div>
+      </div>
+    );
   }
 
+  if (!order) return null;
+
+  const formatCurrency = (value) => {
+    return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+  };
+
   return (
-    <div className="flex h-screen bg-black">
-      <Sidebar isAdmin={false} />
-      
-      <main className="flex-1 overflow-y-auto bg-caldeira-950 p-6">
-        <div className="max-w-5xl mx-auto">
-          <div className="mb-6">
-            <Link to="/dashboard">
-              <Button variant="ghost" className="text-white hover:text-gold-500">
-                <ChevronLeft className="mr-2 h-4 w-4" />
-                Voltar ao Dashboard
-              </Button>
-            </Link>
+    <div className="flex h-screen">
+      <Sidebar />
+      <div className="flex-1 overflow-auto">
+        <div className="p-8">
+          <div className="flex items-center mb-8">
+            <Button 
+              variant="ghost" 
+              size="sm"
+              onClick={() => navigate('/dashboard')}
+              className="mr-4"
+            >
+              <ArrowLeft className="h-4 w-4 mr-2" />
+              Voltar
+            </Button>
+            <div>
+              <h1 className="text-3xl font-bold">Pedido {order.id}</h1>
+              <p className="text-muted-foreground">Realizado em {order.date}</p>
+            </div>
           </div>
-          
-          {loading ? (
-            <div className="flex justify-center items-center h-60">
-              <div className="text-gold-500 text-xl">Carregando detalhes do pedido...</div>
-            </div>
-          ) : order ? (
-            <>
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
-                <div>
-                  <h1 className="text-2xl font-bold text-white">
-                    Detalhes do Pedido {order.id}
-                  </h1>
-                  <p className="text-gray-400">
-                    Realizado em {order.date}
-                  </p>
-                </div>
-                
-                <Badge className={statusStyles[order.status]} variant="outline">
-                  {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
-                </Badge>
-              </div>
-              
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-                <Card className="bg-caldeira-900 border-gold-500/10">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-sm font-medium text-gray-400">Status do Pedido</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="flex items-center">
-                      {order.status === 'pendente' && <Clock className="h-5 w-5 text-yellow-500 mr-2" />}
-                      {order.status === 'processando' && <Package className="h-5 w-5 text-blue-500 mr-2" />}
-                      {order.status === 'enviado' && <Truck className="h-5 w-5 text-purple-500 mr-2" />}
-                      {order.status === 'entregue' && <CheckCircle className="h-5 w-5 text-green-500 mr-2" />}
-                      {order.status === 'cancelado' && <Clock className="h-5 w-5 text-red-500 mr-2" />}
-                      <span className="text-white font-medium">
-                        {order.status === 'pendente' && 'Aguardando processamento'}
-                        {order.status === 'processando' && 'Em processamento'}
-                        {order.status === 'enviado' && 'Enviado para entrega'}
-                        {order.status === 'entregue' && 'Entregue com sucesso'}
-                        {order.status === 'cancelado' && 'Pedido cancelado'}
-                      </span>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <UserOrderProcess 
+              status={order.status}
+              orderDate={order.date}
+              shippingDate={order.shipping.shippingDate}
+              deliveryDate={order.shipping.deliveryDate}
+            />
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Resumo do Pedido</CardTitle>
+                <CardDescription>Informações gerais sobre seu pedido</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div className="flex justify-between">
+                    <div className="flex items-center space-x-2">
+                      <CalendarIcon className="h-5 w-5 text-muted-foreground" />
+                      <span className="text-muted-foreground">Data do Pedido</span>
                     </div>
-                  </CardContent>
-                </Card>
-                
-                <Card className="bg-caldeira-900 border-gold-500/10">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-sm font-medium text-gray-400">Pagamento</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="flex items-center">
-                      {order.paymentStatus === 'pago' && <CheckCircle className="h-5 w-5 text-green-500 mr-2" />}
-                      {order.paymentStatus === 'pendente' && <Clock className="h-5 w-5 text-yellow-500 mr-2" />}
-                      {order.paymentStatus === 'cancelado' && <Clock className="h-5 w-5 text-red-500 mr-2" />}
-                      <span className="text-white font-medium">
-                        {order.paymentStatus === 'pago' && `Pago em ${order.paymentDate}`}
-                        {order.paymentStatus === 'pendente' && 'Pagamento pendente'}
-                        {order.paymentStatus === 'cancelado' && 'Pagamento cancelado'}
-                      </span>
-                    </div>
-                  </CardContent>
-                </Card>
-                
-                <Card className="bg-caldeira-900 border-gold-500/10">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-sm font-medium text-gray-400">Rastreamento</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    {order.tracking ? (
-                      <div className="flex flex-col">
-                        <span className="text-white font-medium">{order.tracking}</span>
-                        <a 
-                          href={`https://www.correios.com.br/rastreamento/${order.tracking}`} 
-                          target="_blank" 
-                          rel="noopener noreferrer"
-                          className="text-sm text-gold-500 hover:underline mt-1"
-                        >
-                          Rastrear no site dos Correios
-                        </a>
-                      </div>
-                    ) : (
-                      <span className="text-gray-400">Não disponível</span>
-                    )}
-                  </CardContent>
-                </Card>
-              </div>
-              
-              <Card className="bg-caldeira-900 border-gold-500/10 mb-6">
-                <CardHeader>
-                  <CardTitle>Itens do Pedido</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="overflow-x-auto">
-                    <table className="w-full">
-                      <thead>
-                        <tr className="border-b border-gold-500/10">
-                          <th className="px-4 py-3 text-left text-sm font-medium text-gray-400">Produto</th>
-                          <th className="px-4 py-3 text-center text-sm font-medium text-gray-400">Quantidade</th>
-                          <th className="px-4 py-3 text-right text-sm font-medium text-gray-400">Preço</th>
-                          <th className="px-4 py-3 text-right text-sm font-medium text-gray-400">Subtotal</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {order.items.map((item) => (
-                          <tr key={item.id} className="border-b border-gold-500/10">
-                            <td className="px-4 py-4 text-sm text-white">{item.product}</td>
-                            <td className="px-4 py-4 text-sm text-center text-white">{item.quantity}</td>
-                            <td className="px-4 py-4 text-sm text-right text-white">{item.price}</td>
-                            <td className="px-4 py-4 text-sm text-right font-medium text-white">
-                              {`R$ ${parseFloat(item.price.replace('R$ ', '').replace(',', '.')) * item.quantity}`}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                      <tfoot>
-                        <tr>
-                          <td colSpan={3} className="px-4 py-4 text-right font-medium text-white">Total</td>
-                          <td className="px-4 py-4 text-right font-bold text-gold-500">{order.total}</td>
-                        </tr>
-                      </tfoot>
-                    </table>
+                    <span>{order.date}</span>
                   </div>
-                </CardContent>
-              </Card>
-              
-              <Card className="bg-caldeira-900 border-gold-500/10">
-                <CardHeader>
-                  <CardTitle>Endereço de Entrega</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-white">
-                    {order.address.street}, {order.address.number}<br />
-                    {order.address.neighborhood}<br />
-                    {order.address.city} - {order.address.state}<br />
-                    CEP: {order.address.zipCode}
-                  </p>
-                </CardContent>
-              </Card>
-            </>
-          ) : (
-            <div className="text-center py-10">
-              <h2 className="text-xl text-white mb-2">Pedido não encontrado</h2>
-              <p className="text-gray-400">O pedido solicitado não existe ou não está disponível.</p>
-            </div>
-          )}
+
+                  <div className="flex justify-between">
+                    <div className="flex items-center space-x-2">
+                      <CreditCard className="h-5 w-5 text-muted-foreground" />
+                      <span className="text-muted-foreground">Pagamento</span>
+                    </div>
+                    <span className={`${
+                      order.payment.status === 'aprovado' 
+                        ? 'text-green-600 dark:text-green-400' 
+                        : order.payment.status === 'pendente' 
+                          ? 'text-amber-600 dark:text-amber-400' 
+                          : 'text-destructive'
+                    }`}>
+                      {order.payment.status === 'aprovado' ? 'Aprovado' : 
+                       order.payment.status === 'pendente' ? 'Pendente' : 'Recusado'}
+                    </span>
+                  </div>
+
+                  <div className="flex justify-between">
+                    <div className="flex items-center space-x-2">
+                      <Package className="h-5 w-5 text-muted-foreground" />
+                      <span className="text-muted-foreground">Método de Pagamento</span>
+                    </div>
+                    <span>{order.payment.method}</span>
+                  </div>
+
+                  {order.payment.date && (
+                    <div className="flex justify-between">
+                      <div className="flex items-center space-x-2">
+                        <CalendarIcon className="h-5 w-5 text-muted-foreground" />
+                        <span className="text-muted-foreground">Data do Pagamento</span>
+                      </div>
+                      <span>{order.payment.date}</span>
+                    </div>
+                  )}
+
+                  <div className="flex justify-between">
+                    <div className="flex items-center space-x-2">
+                      <Truck className="h-5 w-5 text-muted-foreground" />
+                      <span className="text-muted-foreground">Método de Envio</span>
+                    </div>
+                    <span>{order.shipping.method}</span>
+                  </div>
+
+                  {order.shipping.trackingNumber && (
+                    <div className="flex justify-between">
+                      <div className="flex items-center space-x-2">
+                        <ClipboardCheck className="h-5 w-5 text-muted-foreground" />
+                        <span className="text-muted-foreground">Código de Rastreio</span>
+                      </div>
+                      <span className="font-mono">{order.shipping.trackingNumber}</span>
+                    </div>
+                  )}
+                </div>
+
+                {order.notes && (
+                  <div className="mt-4 p-3 bg-muted rounded-md">
+                    <p className="text-sm">{order.notes}</p>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 mb-8">
+            <Card>
+              <CardHeader>
+                <CardTitle>Itens do Pedido</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Produto</TableHead>
+                      <TableHead className="text-right">Qtd.</TableHead>
+                      <TableHead className="text-right">Preço Unit.</TableHead>
+                      <TableHead className="text-right">Subtotal</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {order.items.map((item) => (
+                      <TableRow key={item.id}>
+                        <TableCell className="font-medium">{item.name}</TableCell>
+                        <TableCell className="text-right">{item.quantity}</TableCell>
+                        <TableCell className="text-right">{formatCurrency(item.price)}</TableCell>
+                        <TableCell className="text-right">{formatCurrency(item.price * item.quantity)}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+
+                <div className="mt-6 space-y-2">
+                  <div className="flex justify-between text-sm">
+                    <span className="text-muted-foreground">Subtotal</span>
+                    <span>{formatCurrency(order.subtotal)}</span>
+                  </div>
+                  <div className="flex justify-between text-sm">
+                    <span className="text-muted-foreground">Frete</span>
+                    <span>{formatCurrency(order.shipping.cost)}</span>
+                  </div>
+                  <Separator className="my-2" />
+                  <div className="flex justify-between font-medium">
+                    <span>Total</span>
+                    <span>{formatCurrency(order.total)}</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Endereço de Entrega</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <address className="not-italic">
+                  <p>{order.shippingAddress.street}</p>
+                  <p>{order.shippingAddress.city}, {order.shippingAddress.state}</p>
+                  <p>CEP: {order.shippingAddress.zipcode}</p>
+                </address>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Precisa de ajuda?</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-muted-foreground">
+                  Se você precisar de assistência com seu pedido, entre em contato com nosso time de suporte.
+                </p>
+                <div className="flex space-x-4">
+                  <Button 
+                    variant="outline" 
+                    className="flex-1"
+                    onClick={() => window.open('mailto:suporte@grupocaldeira.com.br')}
+                  >
+                    Email
+                  </Button>
+                  <Button 
+                    variant="default"
+                    className="flex-1 bg-gold-500 hover:bg-gold-600"
+                    onClick={() => window.open('https://wa.me/5511999999999')}
+                  >
+                    WhatsApp
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 };
