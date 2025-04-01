@@ -1,5 +1,5 @@
 
-import { Flask, Award, Box, Clock, Sparkles, Shield } from 'lucide-react';
+import { FlaskConical, Award, Box, Clock, Sparkles, Shield } from 'lucide-react';
 
 interface FeatureProps {
   title: string;
@@ -28,7 +28,7 @@ const Features = () => {
     {
       title: "Desenvolvimento de Produtos",
       description: "Criamos formulações personalizadas para atender às necessidades específicas do seu negócio e público-alvo.",
-      icon: <Flask size={24} />,
+      icon: <FlaskConical size={24} />,
       delay: "0.1s"
     },
     {
