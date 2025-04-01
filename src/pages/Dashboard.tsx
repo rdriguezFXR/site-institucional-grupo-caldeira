@@ -141,7 +141,7 @@ const Dashboard = () => {
             Veja suas informações e pedidos recentes
           </p>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8 py-0 px-0 mx-[22px] my-0">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8 py-0 px-0 my-0 mx-0">
             <DashboardStats totalOrders={user?.orders.length} pendingOrders={user?.orders.filter(o => o.status === 'processando').length} totalSpent={user?.orders.reduce((sum, order) => sum + order.total, 0)} />
           </div>
 
