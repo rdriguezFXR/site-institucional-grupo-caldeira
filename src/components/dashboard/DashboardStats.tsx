@@ -15,15 +15,15 @@ interface StatCardProps {
 
 const StatCard: React.FC<StatCardProps> = ({ title, value, description, icon, colorClass = "text-gold-500" }) => {
   return (
-    <Card className="bg-caldeira-900 border-gold-500/10">
+    <Card>
       <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-sm font-medium text-gray-300">{title}</CardTitle>
-        <div className={`${colorClass} p-2 rounded-full bg-caldeira-800`}>
+        <CardTitle className="text-sm font-medium">{title}</CardTitle>
+        <div className={`${colorClass} p-2 rounded-full bg-gray-100 dark:bg-gray-800`}>
           {icon}
         </div>
       </CardHeader>
       <CardContent>
-        <div className="text-2xl font-bold text-white">{value}</div>
+        <div className="text-2xl font-bold">{value}</div>
         <p className="text-xs text-muted-foreground mt-1">{description}</p>
       </CardContent>
     </Card>
@@ -126,12 +126,12 @@ const DashboardStats: React.FC<DashboardStatsProps> = ({
       
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="bg-caldeira-900 border-gold-500/10">
+        <Card>
           <CardHeader>
             <div className="flex items-center justify-between">
               <CardTitle>Histórico de Vendas</CardTitle>
               <Tabs defaultValue="month" value={chartPeriod} onValueChange={setChartPeriod}>
-                <TabsList className="bg-caldeira-800">
+                <TabsList className="bg-gray-100 dark:bg-gray-800">
                   <TabsTrigger value="week">Semana</TabsTrigger>
                   <TabsTrigger value="month">Mês</TabsTrigger>
                   <TabsTrigger value="year">Ano</TabsTrigger>
@@ -149,7 +149,7 @@ const DashboardStats: React.FC<DashboardStatsProps> = ({
           </CardContent>
         </Card>
         
-        <Card className="bg-caldeira-900 border-gold-500/10">
+        <Card>
           <CardHeader>
             <CardTitle>Vendas por Produto</CardTitle>
             <CardDescription>
@@ -165,7 +165,7 @@ const DashboardStats: React.FC<DashboardStatsProps> = ({
       </div>
       
       {isAdmin && (
-        <Card className="bg-caldeira-900 border-gold-500/10">
+        <Card>
           <CardHeader>
             <CardTitle>Desempenho por Categoria</CardTitle>
             <CardDescription>

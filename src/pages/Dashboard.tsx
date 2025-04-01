@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -113,7 +114,7 @@ const Dashboard = () => {
       return;
     }
 
-    // Carregamento imediato dos dados do usuário
+    // Carregar imediatamente os dados do usuário sem delay
     setUser(mockUserData);
     setIsLoading(false);
   }, [navigate, toast]);
@@ -133,16 +134,16 @@ const Dashboard = () => {
   const latestOrder = user?.orders[0];
 
   return (
-    <div className="flex h-screen">
+    <div className="flex min-h-screen bg-background">
       <Sidebar />
       <div className="flex-1 overflow-auto">
         <div className="p-4 md:p-8">
-          <h1 className="text-2xl md:text-3xl font-bold mb-1">Bem-vindo, {user?.name}</h1>
+          <h1 className="text-2xl md:text-3xl font-bold mb-1 text-foreground">Bem-vindo, {user?.name}</h1>
           <p className="text-muted-foreground mb-4 md:mb-8">
             Veja suas informações e pedidos recentes
           </p>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6 mb-4 md:mb-8">
+          <div className="grid grid-cols-1 gap-4 md:gap-6 mb-4 md:mb-8">
             <DashboardStats 
               totalOrders={user?.orders.length} 
               pendingOrders={user?.orders.filter(o => o.status === 'processando').length} 

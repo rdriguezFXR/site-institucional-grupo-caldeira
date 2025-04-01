@@ -17,7 +17,7 @@ interface UserUpcomingProductsProps {
 }
 
 const UserUpcomingProducts: React.FC<UserUpcomingProductsProps> = ({ launches }) => {
-  if (!launches.length) {
+  if (!launches || !launches.length) {
     return (
       <Card>
         <CardHeader>
