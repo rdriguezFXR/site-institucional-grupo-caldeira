@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -75,31 +74,29 @@ const AuthForm = ({ mode = 'login', redirectTo = '/dashboard', isAdmin = false }
       console.log('Login form data:', data);
       
       // Simulate API delay
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      await new Promise(resolve => setTimeout(resolve, 1000));
       
-      // Check if admin login for demo purposes
-      if (isAdmin && data.email === 'admin@grupocaldeira.com' && data.password === 'admin123') {
+      // Aceitar qualquer credencial para login
+      if (isAdmin) {
         localStorage.setItem('userRole', 'admin');
         toast({
           title: "Login bem-sucedido",
           description: "Bem-vindo, administrador!",
         });
         navigate('/admin/dashboard');
-      } else if (!isAdmin && data.email === 'usuario@example.com' && data.password === 'senha123') {
+      } else {
         localStorage.setItem('userRole', 'user');
         toast({
           title: "Login bem-sucedido",
           description: "Bem-vindo de volta!",
         });
         navigate(redirectTo);
-      } else {
-        throw new Error('Credenciais inválidas');
       }
     } catch (error) {
       console.error('Login error:', error);
       toast({
         title: "Erro no login",
-        description: "Email ou senha incorretos. Tente novamente.",
+        description: "Ocorreu um erro ao processar seu login. Tente novamente.",
         variant: "destructive",
       });
     } finally {
@@ -115,15 +112,16 @@ const AuthForm = ({ mode = 'login', redirectTo = '/dashboard', isAdmin = false }
       console.log('Register form data:', data);
       
       // Simulate API delay
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      await new Promise(resolve => setTimeout(resolve, 1000));
       
+      // Registro sempre bem-sucedido
+      localStorage.setItem('userRole', 'user');
       toast({
         title: "Registro bem-sucedido",
-        description: "Sua conta foi criada. Você pode fazer login agora.",
+        description: "Sua conta foi criada. Você será redirecionado para o dashboard.",
       });
       
-      registerForm.reset();
-      setActiveTab('login');
+      navigate(redirectTo);
     } catch (error) {
       console.error('Registration error:', error);
       toast({
