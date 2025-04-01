@@ -90,13 +90,13 @@ const mockUserData = {
     image: '/placeholder.svg'
   }]
 };
+
 const Dashboard = () => {
   const navigate = useNavigate();
-  const {
-    toast
-  } = useToast();
+  const { toast } = useToast();
   const [user, setUser] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(true);
+
   useEffect(() => {
     window.scrollTo(0, 0);
     document.title = 'Dashboard - Grupo Caldeira';
@@ -113,13 +113,11 @@ const Dashboard = () => {
       return;
     }
 
-    // Simular carregamento de dados do usuário
-    // Em produção, isso seria uma chamada para o Supabase
-    setTimeout(() => {
-      setUser(mockUserData);
-      setIsLoading(false);
-    }, 1000);
+    // Carregamento imediato dos dados do usuário
+    setUser(mockUserData);
+    setIsLoading(false);
   }, [navigate, toast]);
+
   if (isLoading) {
     return <div className="flex h-screen">
         <Sidebar />
@@ -131,34 +129,59 @@ const Dashboard = () => {
         </div>
       </div>;
   }
+
   const latestOrder = user?.orders[0];
-  return <div className="flex h-screen">
+
+  return (
+    <div className="flex h-screen">
       <Sidebar />
       <div className="flex-1 overflow-auto">
-        <div className="p-8">
-          <h1 className="text-3xl font-bold mb-1">Bem-vindo, {user?.name}</h1>
-          <p className="text-muted-foreground mb-8">
+        <div className="p-4 md:p-8">
+          <h1 className="text-2xl md:text-3xl font-bold mb-1">Bem-vindo, {user?.name}</h1>
+          <p className="text-muted-foreground mb-4 md:mb-8">
             Veja suas informações e pedidos recentes
           </p>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8 py-0 px-0 my-0 mx-0">
-            <DashboardStats totalOrders={user?.orders.length} pendingOrders={user?.orders.filter(o => o.status === 'processando').length} totalSpent={user?.orders.reduce((sum, order) => sum + order.total, 0)} />
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6 mb-4 md:mb-8">
+            <DashboardStats 
+              totalOrders={user?.orders.length} 
+              pendingOrders={user?.orders.filter(o => o.status === 'processando').length} 
+              totalSpent={user?.orders.reduce((sum, order) => sum + order.total, 0)} 
+            />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-            {latestOrder && <UserOrderProcess status={latestOrder.status} orderDate={latestOrder.date} shippingDate={latestOrder.shippingDate} deliveryDate={latestOrder.deliveryDate} />}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 mb-4 md:mb-8">
+            {latestOrder && (
+              <UserOrderProcess 
+                status={latestOrder.status} 
+                orderDate={latestOrder.date} 
+                shippingDate={latestOrder.shippingDate} 
+                deliveryDate={latestOrder.deliveryDate} 
+              />
+            )}
             
-            {user?.payments[0] && <UserPaymentInfo status={user.payments[0].status} method={user.payments[0].method} date={user.payments[0].date} amount={user.payments[0].amount} />}
+            {user?.payments[0] && (
+              <UserPaymentInfo 
+                status={user.payments[0].status} 
+                method={user.payments[0].method} 
+                date={user.payments[0].date} 
+                amount={user.payments[0].amount} 
+              />
+            )}
           </div>
 
           <Tabs defaultValue="orders">
-            <TabsList className="mb-6">
-              <TabsTrigger value="orders">Meus Pedidos</TabsTrigger>
-              <TabsTrigger value="launches">Lançamentos</TabsTrigger>
+            <TabsList className="mb-4 md:mb-6 w-full md:w-auto">
+              <TabsTrigger value="orders" className="flex-1 md:flex-none">Meus Pedidos</TabsTrigger>
+              <TabsTrigger value="launches" className="flex-1 md:flex-none">Lançamentos</TabsTrigger>
             </TabsList>
             
             <TabsContent value="orders">
-              <RecentOrders orders={user?.orders} showDetails onOrderClick={orderId => navigate(`/dashboard/pedido/${orderId}`)} />
+              <RecentOrders 
+                orders={user?.orders} 
+                showDetails 
+                onOrderClick={orderId => navigate(`/dashboard/pedido/${orderId}`)} 
+              />
             </TabsContent>
             
             <TabsContent value="launches">
@@ -167,6 +190,8 @@ const Dashboard = () => {
           </Tabs>
         </div>
       </div>
-    </div>;
+    </div>
+  );
 };
+
 export default Dashboard;
