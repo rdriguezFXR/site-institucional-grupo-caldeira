@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
+import { ThemeToggle } from '@/components/theme/ThemeToggle';
 import {
   BarChart3,
   Home,
@@ -89,23 +90,30 @@ const Sidebar: React.FC<SidebarProps> = ({ isAdmin = false }) => {
   return (
     <div
       className={cn(
-        'h-screen bg-caldeira-950 border-r border-gold-500/20 transition-all duration-300',
+        'h-screen bg-sidebar transition-all duration-300',
         collapsed ? 'w-20' : 'w-64'
       )}
     >
       <div className="flex flex-col h-full">
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-gold-500/20">
+        <div className="flex items-center justify-between p-4 border-b border-sidebar-border">
           {!collapsed && (
-            <h2 className="text-lg font-bold text-white">
-              <span className="text-gold-500">GRUPO</span> CALDEIRA
-            </h2>
+            <div className="flex items-center">
+              <div className="h-6 w-6 mr-2">
+                <svg viewBox="0 0 1084 1084" className="h-full w-full text-sidebar-foreground">
+                  <path fill="currentColor" d="M542,103C800,103 1010,313 1010,571C1010,829 800,1039 542,1039C404,1039 281,982 191,891C101,800 74,677 74,571C74,313 284,103 542,103ZM542,196C336,196 167,365 167,571C167,777 336,946 542,946C748,946 917,777 917,571C917,365 748,196 542,196ZM631,515L631,788L538,788L538,515L309,515L309,422L631,422L631,515Z" />
+                </svg>
+              </div>
+              <h2 className="text-lg font-bold text-sidebar-foreground">
+                <span className="text-sidebar-primary">GRUPO</span> CALDEIRA
+              </h2>
+            </div>
           )}
           <Button
             variant="ghost"
             size="icon"
             onClick={() => setCollapsed(!collapsed)}
-            className="text-gray-400 hover:text-white hover:bg-caldeira-800"
+            className="text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent"
           >
             {collapsed ? <Menu size={20} /> : <X size={20} />}
           </Button>
@@ -120,8 +128,8 @@ const Sidebar: React.FC<SidebarProps> = ({ isAdmin = false }) => {
                   className={cn(
                     'flex items-center px-3 py-2 rounded-md text-sm font-medium transition-colors',
                     location.pathname === item.path
-                      ? 'bg-gold-500/10 text-gold-500'
-                      : 'text-gray-400 hover:bg-caldeira-800 hover:text-white'
+                      ? 'bg-sidebar-primary/10 text-sidebar-primary'
+                      : 'text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground'
                   )}
                 >
                   <span className="mr-3">{item.icon}</span>
@@ -132,13 +140,18 @@ const Sidebar: React.FC<SidebarProps> = ({ isAdmin = false }) => {
           </nav>
         </div>
 
-        {/* Logout Button */}
-        <div className="p-4 border-t border-gold-500/20">
+        {/* Theme Toggle and Logout Button */}
+        <div className="p-4 border-t border-sidebar-border">
+          {!collapsed && (
+            <div className="mb-4 flex justify-center">
+              <ThemeToggle />
+            </div>
+          )}
           <Button
             variant="ghost"
             onClick={handleLogout}
             className={cn(
-              'flex items-center w-full text-gray-400 hover:bg-caldeira-800 hover:text-white',
+              'flex items-center w-full text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground',
               collapsed ? 'justify-center' : 'justify-start'
             )}
           >
