@@ -16,7 +16,7 @@ type ThemeProviderState = {
 };
 
 const initialState: ThemeProviderState = {
-  theme: "dark",
+  theme: "light", // Alterado para light como padrão
   setTheme: () => null,
   toggleTheme: () => null,
 };
@@ -25,7 +25,7 @@ const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
 
 export function ThemeProvider({
   children,
-  defaultTheme = "dark",
+  defaultTheme = "light", // Alterado para light como padrão
   storageKey = "grupo-caldeira-theme",
   ...props
 }: ThemeProviderProps) {

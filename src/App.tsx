@@ -20,7 +20,7 @@ const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <ThemeProvider defaultTheme="dark" storageKey="grupo-caldeira-theme">
+    <ThemeProvider defaultTheme="light" storageKey="grupo-caldeira-theme">
       <TooltipProvider>
         <Toaster />
         <Sonner />

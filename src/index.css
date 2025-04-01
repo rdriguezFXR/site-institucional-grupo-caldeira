@@ -5,7 +5,7 @@
 
 @layer base {
   :root {
-    --background: 0 0% 98%;
+    --background: 0 0% 100%; /* Branco puro para o fundo */
     --foreground: 0 0% 10%;
 
     --card: 0 0% 100%;
