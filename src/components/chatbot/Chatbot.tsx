@@ -26,7 +26,7 @@ const Chatbot = () => {
   const chatContainerRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
 
-  const webhookUrl = "https://agentia-projeto-01-n8n.v5iv8g.easypanel.host/webhook-test/3f53e58a-655c-4893-8f31-5616e5bb946c";
+  const webhookUrl = "https://agentia-projeto-01-n8n.v5iv8g.easypanel.host/webhook/3f53e58a-655c-4893-8f31-5616e5bb946c";
 
   useEffect(() => {
     // Auto-scroll to the bottom when new messages arrive
