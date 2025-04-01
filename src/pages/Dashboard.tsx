@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -14,96 +13,96 @@ import { useToast } from '@/hooks/use-toast';
 const mockUserData = {
   name: 'Usuário Teste',
   email: 'usuario@teste.com',
-  orders: [
-    {
-      id: 'ORD-1234',
-      date: '15/05/2023',
-      status: 'entregue',
-      total: 350.99,
-      items: [
-        { name: 'Shampoo Dubai', quantity: 2, price: 125.50 },
-        { name: 'Condicionador Dubai', quantity: 1, price: 99.99 }
-      ],
-      shippingDate: '20/05/2023',
-      deliveryDate: '28/05/2023'
-    },
-    {
-      id: 'ORD-1235',
-      date: '10/06/2023',
-      status: 'enviado',
-      total: 420.50,
-      items: [
-        { name: 'Kit Agora Sou', quantity: 1, price: 420.50 }
-      ],
-      shippingDate: '15/06/2023'
-    },
-    {
-      id: 'ORD-1236',
-      date: '02/07/2023',
-      status: 'processando',
-      total: 550.00,
-      items: [
-        { name: 'Bicosmético Facial Kit', quantity: 1, price: 350.00 },
-        { name: 'Sérum Like Facial', quantity: 1, price: 200.00 }
-      ]
-    }
-  ],
-  payments: [
-    {
-      id: 'PAY-1234',
-      orderId: 'ORD-1234',
-      status: 'aprovado',
-      method: 'Cartão de Crédito',
-      date: '15/05/2023',
-      amount: 350.99
-    },
-    {
-      id: 'PAY-1235',
-      orderId: 'ORD-1235',
-      status: 'aprovado',
-      method: 'Boleto Bancário',
-      date: '10/06/2023',
-      amount: 420.50
-    },
-    {
-      id: 'PAY-1236',
-      orderId: 'ORD-1236',
-      status: 'pendente',
-      method: 'Pix',
-      amount: 550.00
-    }
-  ],
-  upcomingLaunches: [
-    {
-      id: 'LAUNCH-1',
-      name: 'Nova Linha Dubai',
-      description: 'Lançamento da nova linha de produtos Dubai para cabelos cacheados',
-      date: '15/08/2023',
-      image: '/placeholder.svg'
-    },
-    {
-      id: 'LAUNCH-2',
-      name: 'Kit Like Premium',
-      description: 'Kit completo com todos os produtos da linha Like',
-      date: '01/09/2023',
-      image: '/placeholder.svg'
-    }
-  ]
+  orders: [{
+    id: 'ORD-1234',
+    date: '15/05/2023',
+    status: 'entregue',
+    total: 350.99,
+    items: [{
+      name: 'Shampoo Dubai',
+      quantity: 2,
+      price: 125.50
+    }, {
+      name: 'Condicionador Dubai',
+      quantity: 1,
+      price: 99.99
+    }],
+    shippingDate: '20/05/2023',
+    deliveryDate: '28/05/2023'
+  }, {
+    id: 'ORD-1235',
+    date: '10/06/2023',
+    status: 'enviado',
+    total: 420.50,
+    items: [{
+      name: 'Kit Agora Sou',
+      quantity: 1,
+      price: 420.50
+    }],
+    shippingDate: '15/06/2023'
+  }, {
+    id: 'ORD-1236',
+    date: '02/07/2023',
+    status: 'processando',
+    total: 550.00,
+    items: [{
+      name: 'Bicosmético Facial Kit',
+      quantity: 1,
+      price: 350.00
+    }, {
+      name: 'Sérum Like Facial',
+      quantity: 1,
+      price: 200.00
+    }]
+  }],
+  payments: [{
+    id: 'PAY-1234',
+    orderId: 'ORD-1234',
+    status: 'aprovado',
+    method: 'Cartão de Crédito',
+    date: '15/05/2023',
+    amount: 350.99
+  }, {
+    id: 'PAY-1235',
+    orderId: 'ORD-1235',
+    status: 'aprovado',
+    method: 'Boleto Bancário',
+    date: '10/06/2023',
+    amount: 420.50
+  }, {
+    id: 'PAY-1236',
+    orderId: 'ORD-1236',
+    status: 'pendente',
+    method: 'Pix',
+    amount: 550.00
+  }],
+  upcomingLaunches: [{
+    id: 'LAUNCH-1',
+    name: 'Nova Linha Dubai',
+    description: 'Lançamento da nova linha de produtos Dubai para cabelos cacheados',
+    date: '15/08/2023',
+    image: '/placeholder.svg'
+  }, {
+    id: 'LAUNCH-2',
+    name: 'Kit Like Premium',
+    description: 'Kit completo com todos os produtos da linha Like',
+    date: '01/09/2023',
+    image: '/placeholder.svg'
+  }]
 };
-
 const Dashboard = () => {
   const navigate = useNavigate();
-  const { toast } = useToast();
+  const {
+    toast
+  } = useToast();
   const [user, setUser] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(true);
-
   useEffect(() => {
     window.scrollTo(0, 0);
     document.title = 'Dashboard - Grupo Caldeira';
 
     // Verificar se o usuário está autenticado
     const userRole = localStorage.getItem('userRole');
-    
     if (!userRole) {
       toast({
         title: "Acesso Negado",
@@ -121,10 +120,8 @@ const Dashboard = () => {
       setIsLoading(false);
     }, 1000);
   }, [navigate, toast]);
-
   if (isLoading) {
-    return (
-      <div className="flex h-screen">
+    return <div className="flex h-screen">
         <Sidebar />
         <div className="flex-1 p-8 flex items-center justify-center">
           <div className="text-center">
@@ -132,14 +129,10 @@ const Dashboard = () => {
             <p className="mt-4 text-muted-foreground">Carregando informações...</p>
           </div>
         </div>
-      </div>
-    );
+      </div>;
   }
-
   const latestOrder = user?.orders[0];
-
-  return (
-    <div className="flex h-screen">
+  return <div className="flex h-screen">
       <Sidebar />
       <div className="flex-1 overflow-auto">
         <div className="p-8">
@@ -148,32 +141,14 @@ const Dashboard = () => {
             Veja suas informações e pedidos recentes
           </p>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-            <DashboardStats 
-              totalOrders={user?.orders.length}
-              pendingOrders={user?.orders.filter(o => o.status === 'processando').length}
-              totalSpent={user?.orders.reduce((sum, order) => sum + order.total, 0)}
-            />
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8 py-0 px-0 mx-[22px] my-0">
+            <DashboardStats totalOrders={user?.orders.length} pendingOrders={user?.orders.filter(o => o.status === 'processando').length} totalSpent={user?.orders.reduce((sum, order) => sum + order.total, 0)} />
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-            {latestOrder && (
-              <UserOrderProcess 
-                status={latestOrder.status}
-                orderDate={latestOrder.date}
-                shippingDate={latestOrder.shippingDate}
-                deliveryDate={latestOrder.deliveryDate}
-              />
-            )}
+            {latestOrder && <UserOrderProcess status={latestOrder.status} orderDate={latestOrder.date} shippingDate={latestOrder.shippingDate} deliveryDate={latestOrder.deliveryDate} />}
             
-            {user?.payments[0] && (
-              <UserPaymentInfo 
-                status={user.payments[0].status}
-                method={user.payments[0].method}
-                date={user.payments[0].date}
-                amount={user.payments[0].amount}
-              />
-            )}
+            {user?.payments[0] && <UserPaymentInfo status={user.payments[0].status} method={user.payments[0].method} date={user.payments[0].date} amount={user.payments[0].amount} />}
           </div>
 
           <Tabs defaultValue="orders">
@@ -183,11 +158,7 @@ const Dashboard = () => {
             </TabsList>
             
             <TabsContent value="orders">
-              <RecentOrders 
-                orders={user?.orders} 
-                showDetails
-                onOrderClick={(orderId) => navigate(`/dashboard/pedido/${orderId}`)}
-              />
+              <RecentOrders orders={user?.orders} showDetails onOrderClick={orderId => navigate(`/dashboard/pedido/${orderId}`)} />
             </TabsContent>
             
             <TabsContent value="launches">
@@ -196,8 +167,6 @@ const Dashboard = () => {
           </Tabs>
         </div>
       </div>
-    </div>
-  );
+    </div>;
 };
-
 export default Dashboard;
