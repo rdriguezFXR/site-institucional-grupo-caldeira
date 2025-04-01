@@ -1,3 +1,4 @@
+
 import type { Config } from "tailwindcss";
 
 export default {
@@ -61,7 +62,33 @@ export default {
 					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
-				}
+				},
+                caldeira: {
+                    50: '#f5f5f5',
+                    100: '#e8e8e8',
+                    200: '#c6c6c6',
+                    300: '#a3a3a3',
+                    400: '#5d5d5d',
+                    500: '#171717',
+                    600: '#141414',
+                    700: '#111111',
+                    800: '#0d0d0d',
+                    900: '#0a0a0a',
+                    950: '#050505',
+                },
+                gold: {
+                    50: '#fbf8ee',
+                    100: '#f6efd6',
+                    200: '#eddeac',
+                    300: '#e3c878',
+                    400: '#dbb14e',
+                    500: '#d19f33',
+                    600: '#c3882a',
+                    700: '#a26a24',
+                    800: '#855524',
+                    900: '#6e4522',
+                    950: '#3e230f',
+                },
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
@@ -84,11 +111,31 @@ export default {
 					to: {
 						height: '0'
 					}
-				}
+				},
+                'fade-in': {
+                    '0%': {
+                        opacity: '0',
+                        transform: 'translateY(10px)'
+                    },
+                    '100%': {
+                        opacity: '1',
+                        transform: 'translateY(0)'
+                    }
+                },
+                'slide-in': {
+                    '0%': {
+                        transform: 'translateX(-100%)'
+                    },
+                    '100%': {
+                        transform: 'translateX(0)'
+                    }
+                }
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
-				'accordion-up': 'accordion-up 0.2s ease-out'
+				'accordion-up': 'accordion-up 0.2s ease-out',
+                'fade-in': 'fade-in 0.5s ease-out forwards',
+                'slide-in': 'slide-in 0.3s ease-out forwards'
 			}
 		}
 	},
