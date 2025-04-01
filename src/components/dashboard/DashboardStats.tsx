@@ -32,9 +32,17 @@ const StatCard: React.FC<StatCardProps> = ({ title, value, description, icon, co
 
 interface DashboardStatsProps {
   isAdmin?: boolean;
+  totalOrders?: number;
+  pendingOrders?: number;
+  totalSpent?: number;
 }
 
-const DashboardStats: React.FC<DashboardStatsProps> = ({ isAdmin = false }) => {
+const DashboardStats: React.FC<DashboardStatsProps> = ({ 
+  isAdmin = false, 
+  totalOrders, 
+  pendingOrders, 
+  totalSpent 
+}) => {
   const [chartPeriod, setChartPeriod] = useState('month');
   
   // Mock data - in a real application this would come from an API
@@ -74,21 +82,27 @@ const DashboardStats: React.FC<DashboardStatsProps> = ({ isAdmin = false }) => {
     ],
   };
 
+  // Format currency
+  const formatCurrency = (value: number | undefined) => {
+    if (value === undefined) return "R$ 0,00";
+    return `R$ ${value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  };
+
   return (
     <div className="space-y-6">
       {/* Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard
           title="Total de Vendas"
-          value="R$ 15.235,00"
+          value={formatCurrency(totalSpent)}
           description={isAdmin ? "Total acumulado do mês" : "Suas vendas do mês"}
           icon={<DollarSign className="h-5 w-5" />}
         />
         
         <StatCard
           title={isAdmin ? "Vendedores Ativos" : "Pedidos"}
-          value={isAdmin ? "28" : "8"}
-          description={isAdmin ? "Aumento de 15% no mês" : "2 aguardando entrega"}
+          value={totalOrders?.toString() || "0"}
+          description={isAdmin ? "Aumento de 15% no mês" : `${pendingOrders || 0} aguardando entrega`}
           icon={isAdmin ? <Users className="h-5 w-5" /> : <ShoppingCart className="h-5 w-5" />}
           colorClass="text-green-500"
         />

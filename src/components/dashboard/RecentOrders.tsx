@@ -30,13 +30,20 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Eye, MoreVertical, ExternalLink } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
+interface OrderItem {
+  name: string;
+  quantity: number;
+  price: number;
+}
+
 interface Order {
   id: string;
   date: string;
-  client: string;
-  product: string;
-  amount: string;
   status: 'pendente' | 'processando' | 'enviado' | 'entregue' | 'cancelado';
+  total: number;
+  items: OrderItem[];
+  shippingDate?: string;
+  deliveryDate?: string;
 }
 
 const statusStyles = {
@@ -49,54 +56,57 @@ const statusStyles = {
 
 interface RecentOrdersProps {
   isAdmin?: boolean;
+  orders?: Order[];
+  showDetails?: boolean;
+  onOrderClick?: (orderId: string) => void;
 }
 
-const RecentOrders: React.FC<RecentOrdersProps> = ({ isAdmin = false }) => {
+const RecentOrders: React.FC<RecentOrdersProps> = ({ 
+  isAdmin = false, 
+  orders = [], 
+  showDetails = false,
+  onOrderClick 
+}) => {
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const { toast } = useToast();
 
-  // Mock data - in a real application this would come from an API
-  const recentOrders: Order[] = [
+  // Use provided orders or fallback to mock data
+  const displayOrders = orders.length > 0 ? orders : [
     {
-      id: "#ORD-1234",
+      id: "ORD-1234",
       date: "12/05/2023",
-      client: isAdmin ? "Maria Silva" : "Você",
-      product: "Shampoo Fortalecedor 300ml",
-      amount: "R$ 150,00",
-      status: "entregue"
+      status: "entregue",
+      total: 150.00,
+      items: [{ name: "Shampoo Fortalecedor 300ml", quantity: 1, price: 150.00 }]
     },
     {
-      id: "#ORD-1235",
+      id: "ORD-1235",
       date: "18/05/2023",
-      client: isAdmin ? "Carlos Oliveira" : "Você",
-      product: "Condicionador Nutritivo 250ml",
-      amount: "R$ 120,00",
-      status: "enviado"
+      status: "enviado",
+      total: 120.00,
+      items: [{ name: "Condicionador Nutritivo 250ml", quantity: 1, price: 120.00 }]
     },
     {
-      id: "#ORD-1236",
+      id: "ORD-1236",
       date: "22/05/2023",
-      client: isAdmin ? "Ana Pereira" : "Você",
-      product: "Kit Hidratação Profunda",
-      amount: "R$ 280,00",
-      status: "processando"
+      status: "processando",
+      total: 280.00,
+      items: [{ name: "Kit Hidratação Profunda", quantity: 1, price: 280.00 }]
     },
     {
-      id: "#ORD-1237",
+      id: "ORD-1237",
       date: "25/05/2023",
-      client: isAdmin ? "João Santos" : "Você",
-      product: "Perfume Essence 100ml",
-      amount: "R$ 180,00",
-      status: "pendente"
+      status: "pendente",
+      total: 180.00,
+      items: [{ name: "Perfume Essence 100ml", quantity: 1, price: 180.00 }]
     },
     {
-      id: "#ORD-1238",
+      id: "ORD-1238",
       date: "28/05/2023",
-      client: isAdmin ? "Paulo Mendes" : "Você",
-      product: "Creme Facial Antiidade",
-      amount: "R$ 95,00",
-      status: "cancelado"
+      status: "cancelado",
+      total: 95.00,
+      items: [{ name: "Creme Facial Antiidade", quantity: 1, price: 95.00 }]
     }
   ];
 
@@ -113,7 +123,17 @@ const RecentOrders: React.FC<RecentOrdersProps> = ({ isAdmin = false }) => {
   };
 
   const getOrderIdNumber = (orderId: string) => {
-    return orderId.replace('#ORD-', '');
+    return orderId.replace('#ORD-', '').replace('ORD-', '');
+  };
+
+  const formatCurrency = (value: number) => {
+    return `R$ ${value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  };
+
+  const handleOrderClick = (orderId: string) => {
+    if (onOrderClick && showDetails) {
+      onOrderClick(getOrderIdNumber(orderId));
+    }
   };
 
   return (
@@ -129,20 +149,22 @@ const RecentOrders: React.FC<RecentOrdersProps> = ({ isAdmin = false }) => {
                 <TableHead>ID</TableHead>
                 <TableHead>Data</TableHead>
                 {isAdmin && <TableHead>Cliente</TableHead>}
-                <TableHead>Produto</TableHead>
                 <TableHead>Valor</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead className="text-right">Ações</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {recentOrders.map((order) => (
-                <TableRow key={order.id} className="border-gold-500/10">
+              {displayOrders.map((order) => (
+                <TableRow 
+                  key={order.id} 
+                  className="border-gold-500/10 cursor-pointer" 
+                  onClick={() => showDetails && handleOrderClick(order.id)}
+                >
                   <TableCell className="font-medium">{order.id}</TableCell>
                   <TableCell>{order.date}</TableCell>
-                  {isAdmin && <TableCell>{order.client}</TableCell>}
-                  <TableCell>{order.product}</TableCell>
-                  <TableCell>{order.amount}</TableCell>
+                  {isAdmin && <TableCell>{isAdmin ? "Cliente Exemplo" : "Você"}</TableCell>}
+                  <TableCell>{formatCurrency(order.total)}</TableCell>
                   <TableCell>
                     <Badge className={statusStyles[order.status]} variant="outline">
                       {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
@@ -151,7 +173,7 @@ const RecentOrders: React.FC<RecentOrdersProps> = ({ isAdmin = false }) => {
                   <TableCell className="text-right">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" className="h-8 w-8 p-0">
+                        <Button variant="ghost" className="h-8 w-8 p-0" onClick={(e) => e.stopPropagation()}>
                           <span className="sr-only">Abrir menu</span>
                           <MoreVertical className="h-4 w-4" />
                         </Button>
@@ -160,10 +182,11 @@ const RecentOrders: React.FC<RecentOrdersProps> = ({ isAdmin = false }) => {
                         <DropdownMenuLabel>Ações</DropdownMenuLabel>
                         <DropdownMenuSeparator className="bg-gold-500/10" />
                         
-                        {!isAdmin && (
+                        {showDetails && (
                           <DropdownMenuItem 
                             asChild
                             className="text-gray-200 focus:text-white focus:bg-caldeira-700"
+                            onClick={(e) => e.stopPropagation()}
                           >
                             <Link to={`/dashboard/pedido/${getOrderIdNumber(order.id)}`}>
                               <ExternalLink className="w-4 h-4 mr-2" /> Ver página completa
@@ -173,7 +196,10 @@ const RecentOrders: React.FC<RecentOrdersProps> = ({ isAdmin = false }) => {
                         
                         <DropdownMenuItem 
                           className="text-gray-200 focus:text-white focus:bg-caldeira-700"
-                          onClick={() => viewOrderDetails(order)}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            viewOrderDetails(order);
+                          }}
                         >
                           <Eye className="w-4 h-4 mr-2" /> Ver detalhes rápidos
                         </DropdownMenuItem>
@@ -183,25 +209,37 @@ const RecentOrders: React.FC<RecentOrdersProps> = ({ isAdmin = false }) => {
                             <DropdownMenuSeparator className="bg-gold-500/10" />
                             <DropdownMenuItem 
                               className="text-gray-200 focus:text-white focus:bg-caldeira-700"
-                              onClick={() => updateOrderStatus(order.id, 'processando')}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                updateOrderStatus(order.id, 'processando');
+                              }}
                             >
                               Marcar como Processando
                             </DropdownMenuItem>
                             <DropdownMenuItem 
                               className="text-gray-200 focus:text-white focus:bg-caldeira-700"
-                              onClick={() => updateOrderStatus(order.id, 'enviado')}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                updateOrderStatus(order.id, 'enviado');
+                              }}
                             >
                               Marcar como Enviado
                             </DropdownMenuItem>
                             <DropdownMenuItem 
                               className="text-gray-200 focus:text-white focus:bg-caldeira-700"
-                              onClick={() => updateOrderStatus(order.id, 'entregue')}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                updateOrderStatus(order.id, 'entregue');
+                              }}
                             >
                               Marcar como Entregue
                             </DropdownMenuItem>
                             <DropdownMenuItem 
                               className="text-gray-200 focus:text-white focus:bg-caldeira-700"
-                              onClick={() => updateOrderStatus(order.id, 'cancelado')}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                updateOrderStatus(order.id, 'cancelado');
+                              }}
                             >
                               Cancelar pedido
                             </DropdownMenuItem>
@@ -240,7 +278,7 @@ const RecentOrders: React.FC<RecentOrdersProps> = ({ isAdmin = false }) => {
                 </div>
                 <div>
                   <h4 className="text-sm font-medium text-gray-400">Cliente</h4>
-                  <p className="text-white">{selectedOrder.client}</p>
+                  <p className="text-white">{isAdmin ? "Cliente Exemplo" : "Você"}</p>
                 </div>
                 <div>
                   <h4 className="text-sm font-medium text-gray-400">Status</h4>
@@ -261,12 +299,13 @@ const RecentOrders: React.FC<RecentOrdersProps> = ({ isAdmin = false }) => {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    <TableRow className="border-gold-500/10">
-                      <TableCell>{selectedOrder.product}</TableCell>
-                      <TableCell>1</TableCell>
-                      <TableCell className="text-right">{selectedOrder.amount}</TableCell>
-                    </TableRow>
-                    {/* In a real app, this would be a list of items */}
+                    {selectedOrder.items.map((item, index) => (
+                      <TableRow key={index} className="border-gold-500/10">
+                        <TableCell>{item.name}</TableCell>
+                        <TableCell>{item.quantity}</TableCell>
+                        <TableCell className="text-right">{formatCurrency(item.price * item.quantity)}</TableCell>
+                      </TableRow>
+                    ))}
                   </TableBody>
                 </Table>
               </div>
@@ -274,7 +313,7 @@ const RecentOrders: React.FC<RecentOrdersProps> = ({ isAdmin = false }) => {
               <div className="border-t border-gold-500/20 pt-4">
                 <div className="flex justify-between">
                   <h4 className="font-medium">Total</h4>
-                  <p className="font-bold text-gold-500">{selectedOrder.amount}</p>
+                  <p className="font-bold text-gold-500">{formatCurrency(selectedOrder.total)}</p>
                 </div>
               </div>
               
@@ -288,7 +327,7 @@ const RecentOrders: React.FC<RecentOrdersProps> = ({ isAdmin = false }) => {
                 </p>
               </div>
               
-              {!isAdmin && (
+              {showDetails && (
                 <div className="mt-4">
                   <Button asChild className="w-full bg-gold-500 hover:bg-gold-600 text-black">
                     <Link to={`/dashboard/pedido/${getOrderIdNumber(selectedOrder.id)}`}>
