@@ -32,7 +32,7 @@ const ProductImageSelector = ({
 }: ProductImageSelectorProps) => {
   return (
     <div className="space-y-3">
-      <h3 className="font-medium text-white">{label}</h3>
+      <h3 className="font-medium text-black">{label}</h3>
       <Carousel className="w-full">
         <CarouselContent>
           {options.map((option) => (
