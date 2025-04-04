@@ -31,7 +31,7 @@ const UserUpcomingProducts: React.FC<UserUpcomingProductsProps> = ({ launches })
             Não há lançamentos programados no momento.
           </p>
           <div className="text-center">
-            <Link to="/agora-sou" className="text-gold-500 hover:underline">
+            <Link to="/empresas/agora-sou" className="text-gold-500 hover:underline">
               Confira nossa linha de produtos Agora Sou
             </Link>
           </div>
@@ -76,7 +76,7 @@ const UserUpcomingProducts: React.FC<UserUpcomingProductsProps> = ({ launches })
           ))}
         </div>
         <div className="mt-4 text-center">
-          <Link to="/agora-sou" className="text-gold-500 hover:underline">
+          <Link to="/empresas/agora-sou" className="text-gold-500 hover:underline">
             Ver todos os produtos Agora Sou
           </Link>
         </div>
