@@ -1,24 +1,20 @@
-
 import { useEffect } from 'react';
 import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
 import TerceirizacaoForm from '../components/terceirizacao/TerceirizacaoForm';
 import Chatbot from '../components/chatbot/Chatbot';
 import { ArrowRight, CheckCircle } from 'lucide-react';
-
 const Terceirizacao = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
     document.title = 'Terceirização - Grupo Caldeira';
   }, []);
-
-  return (
-    <div className="flex flex-col min-h-screen bg-black">
+  return <div className="flex flex-col min-h-screen bg-black">
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}
         <section className="relative py-20 bg-caldeira-950">
-          <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent to-black opacity-80"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent to-black opacity-80 bg-slate-400"></div>
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
             <div className="max-w-3xl mx-auto text-center">
               <h1 className="text-4xl font-bold text-white mb-6">
@@ -238,8 +234,6 @@ const Terceirizacao = () => {
       </main>
       <Footer />
       <Chatbot />
-    </div>
-  );
+    </div>;
 };
-
 export default Terceirizacao;
