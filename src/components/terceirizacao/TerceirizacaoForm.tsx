@@ -14,15 +14,10 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useToast } from '@/hooks/use-toast';
+import ProductImageSelector from './ProductImageSelector';
+import { productTypes, bottleTypes, bottleSizes, quantityRanges } from './ProductSelectionData';
 
 const formSchema = z.object({
   nome: z.string().min(2, { message: 'O nome precisa ter pelo menos 2 caracteres' }),
@@ -85,14 +80,14 @@ const TerceirizacaoForm = () => {
   return (
     <div className="bg-caldeira-900 p-6 rounded-lg border border-gold-500/20">
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Informações de Contato */}
-            <div className="space-y-4">
-              <h3 className="text-lg font-medium text-gold-500 border-b border-gold-500/20 pb-2">
-                Informações de Contato
-              </h3>
-              
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+          {/* Informações de Contato */}
+          <div className="space-y-4">
+            <h3 className="text-lg font-medium text-gold-500 border-b border-gold-500/20 pb-2">
+              Informações de Contato
+            </h3>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <FormField
                 control={form.control}
                 name="nome"
@@ -149,119 +144,85 @@ const TerceirizacaoForm = () => {
                 )}
               />
             </div>
+          </div>
+          
+          {/* Detalhes do Produto com Seleção de Imagem */}
+          <div className="space-y-6">
+            <h3 className="text-lg font-medium text-gold-500 border-b border-gold-500/20 pb-2">
+              Detalhes do Produto
+            </h3>
             
-            {/* Detalhes do Produto */}
-            <div className="space-y-4">
-              <h3 className="text-lg font-medium text-gold-500 border-b border-gold-500/20 pb-2">
-                Detalhes do Produto
-              </h3>
-              
-              <FormField
-                control={form.control}
-                name="tipoProduto"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Tipo de Produto</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Selecione o tipo de produto" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value="shampoo">Shampoo</SelectItem>
-                        <SelectItem value="condicionador">Condicionador</SelectItem>
-                        <SelectItem value="mascara">Máscara</SelectItem>
-                        <SelectItem value="leave-in">Leave-in</SelectItem>
-                        <SelectItem value="oleo">Óleo Capilar</SelectItem>
-                        <SelectItem value="perfume">Perfume</SelectItem>
-                        <SelectItem value="hidratante">Hidratante Corporal</SelectItem>
-                        <SelectItem value="outro">Outro (especificar na descrição)</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              
-              <FormField
-                control={form.control}
-                name="tipoFrasco"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Tipo de Frasco</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Selecione o tipo de frasco" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value="pet">PET</SelectItem>
-                        <SelectItem value="vidro">Vidro</SelectItem>
-                        <SelectItem value="plastico">Plástico</SelectItem>
-                        <SelectItem value="aluminio">Alumínio</SelectItem>
-                        <SelectItem value="outro">Outro (especificar na descrição)</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              
-              <FormField
-                control={form.control}
-                name="tamanhoFrasco"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Tamanho do Frasco</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Selecione o tamanho" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value="30ml">30ml</SelectItem>
-                        <SelectItem value="50ml">50ml</SelectItem>
-                        <SelectItem value="100ml">100ml</SelectItem>
-                        <SelectItem value="250ml">250ml</SelectItem>
-                        <SelectItem value="300ml">300ml</SelectItem>
-                        <SelectItem value="500ml">500ml</SelectItem>
-                        <SelectItem value="1000ml">1000ml</SelectItem>
-                        <SelectItem value="outro">Outro (especificar na descrição)</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              
-              <FormField
-                control={form.control}
-                name="quantidade"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Quantidade</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Selecione a quantidade" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value="1-100">1-100 unidades</SelectItem>
-                        <SelectItem value="101-500">101-500 unidades</SelectItem>
-                        <SelectItem value="501-1000">501-1000 unidades</SelectItem>
-                        <SelectItem value="1001-5000">1001-5000 unidades</SelectItem>
-                        <SelectItem value="5001+">Mais de 5000 unidades</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
+            <FormField
+              control={form.control}
+              name="tipoProduto"
+              render={({ field }) => (
+                <FormItem>
+                  <FormControl>
+                    <ProductImageSelector 
+                      options={productTypes}
+                      value={field.value}
+                      onChange={field.onChange}
+                      label="Selecione o Tipo de Produto"
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            
+            <FormField
+              control={form.control}
+              name="tipoFrasco"
+              render={({ field }) => (
+                <FormItem>
+                  <FormControl>
+                    <ProductImageSelector 
+                      options={bottleTypes}
+                      value={field.value}
+                      onChange={field.onChange}
+                      label="Selecione o Tipo de Frasco"
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            
+            <FormField
+              control={form.control}
+              name="tamanhoFrasco"
+              render={({ field }) => (
+                <FormItem>
+                  <FormControl>
+                    <ProductImageSelector 
+                      options={bottleSizes}
+                      value={field.value}
+                      onChange={field.onChange}
+                      label="Selecione o Tamanho do Frasco"
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            
+            <FormField
+              control={form.control}
+              name="quantidade"
+              render={({ field }) => (
+                <FormItem>
+                  <FormControl>
+                    <ProductImageSelector 
+                      options={quantityRanges}
+                      value={field.value}
+                      onChange={field.onChange}
+                      label="Selecione a Quantidade"
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
           </div>
           
           {/* Detalhes adicionais */}
