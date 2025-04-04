@@ -20,6 +20,7 @@ interface ProductImageSelectorProps {
   value: string;
   onChange: (value: string) => void;
   label: string;
+  isQuantitySelector?: boolean;
 }
 
 const ProductImageSelector = ({
@@ -27,6 +28,7 @@ const ProductImageSelector = ({
   value,
   onChange,
   label,
+  isQuantitySelector = false,
 }: ProductImageSelectorProps) => {
   return (
     <div className="space-y-3">
@@ -37,16 +39,33 @@ const ProductImageSelector = ({
             <CarouselItem key={option.id} className="sm:basis-1/2 md:basis-1/3 lg:basis-1/4 pl-4">
               <div
                 className={cn(
-                  "cursor-pointer rounded-lg border-2 p-4 transition-all h-full flex items-center justify-center",
+                  "cursor-pointer rounded-lg border-2 p-2 transition-all h-full",
                   value === option.id
                     ? "border-gold-500 bg-gold-500/10"
                     : "border-gray-700 hover:border-gray-500"
                 )}
                 onClick={() => onChange(option.id)}
               >
-                <p className="text-base font-medium text-center text-white">
-                  {option.name}
-                </p>
+                {isQuantitySelector ? (
+                  <div className="flex items-center justify-center h-full p-3">
+                    <p className="text-base font-medium text-center text-white">
+                      {option.name}
+                    </p>
+                  </div>
+                ) : (
+                  <>
+                    <div className="aspect-square relative overflow-hidden rounded-md mb-2">
+                      <img
+                        src={option.image}
+                        alt={option.alt}
+                        className="object-cover w-full h-full"
+                      />
+                    </div>
+                    <p className="text-sm text-center font-medium text-white">
+                      {option.name}
+                    </p>
+                  </>
+                )}
               </div>
             </CarouselItem>
           ))}

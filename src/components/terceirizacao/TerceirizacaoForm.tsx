@@ -10,6 +10,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { useToast } from '@/hooks/use-toast';
 import ProductImageSelector from './ProductImageSelector';
 import { productTypes, bottleTypes, bottleSizes, quantityRanges } from './ProductSelectionData';
+
 const formSchema = z.object({
   nome: z.string().min(2, {
     message: 'O nome precisa ter pelo menos 2 caracteres'
@@ -42,12 +43,15 @@ const formSchema = z.object({
     message: 'Você precisa aceitar os termos para continuar'
   })
 });
+
 type FormData = z.infer<typeof formSchema>;
+
 const TerceirizacaoForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const {
     toast
   } = useToast();
+
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -65,10 +69,10 @@ const TerceirizacaoForm = () => {
       aceiteTermos: false
     }
   });
+
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
 
-    // Simulating API call with timeout
     setTimeout(() => {
       console.log('Form data submitted:', data);
       toast({
@@ -79,10 +83,10 @@ const TerceirizacaoForm = () => {
       setIsSubmitting(false);
     }, 1500);
   };
+
   return <div className="p-6 rounded-lg border border-gold-500/20 bg-slate-50">
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-          {/* Informações de Contato */}
           <div className="space-y-4">
             <h3 className="text-lg font-medium text-gold-500 border-b border-gold-500/20 pb-2">
               Informações de Contato
@@ -131,7 +135,6 @@ const TerceirizacaoForm = () => {
             </div>
           </div>
           
-          {/* Detalhes do Produto com Seleção de Imagem */}
           <div className="space-y-6">
             <h3 className="text-lg font-medium text-gold-500 border-b border-gold-500/20 pb-2">
               Detalhes do Produto
@@ -168,13 +171,18 @@ const TerceirizacaoForm = () => {
             field
           }) => <FormItem>
                   <FormControl>
-                    <ProductImageSelector options={quantityRanges} value={field.value} onChange={field.onChange} label="Selecione a Quantidade" />
+                    <ProductImageSelector 
+                      options={quantityRanges} 
+                      value={field.value} 
+                      onChange={field.onChange} 
+                      label="Selecione a Quantidade"
+                      isQuantitySelector={true}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>} />
           </div>
           
-          {/* Detalhes adicionais */}
           <div className="space-y-4">
             <h3 className="text-lg font-medium text-gold-500 border-b border-gold-500/20 pb-2">
               Detalhes Adicionais
@@ -232,4 +240,5 @@ const TerceirizacaoForm = () => {
       </Form>
     </div>;
 };
+
 export default TerceirizacaoForm;
