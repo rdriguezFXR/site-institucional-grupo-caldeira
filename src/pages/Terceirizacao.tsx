@@ -30,7 +30,7 @@ const Terceirizacao = () => {
 
         {/* Serviços Section */}
         <section className="">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 my-[44px] bg-slate-50">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 bg-slate-50 my-0">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold mb-4 text-slate-950">
                 Nossos <span className="text-gold-500">Serviços</span>
@@ -116,9 +116,9 @@ const Terceirizacao = () => {
 
         {/* Why Choose Us Section */}
         <section className="">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 bg-gray-500 my-[40px]">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 bg-slate-50 my-0">
             <div className="max-w-3xl mx-auto text-center mb-12">
-              <h2 className="text-3xl font-bold text-white mb-4">
+              <h2 className="text-3xl font-bold mb-4 text-slate-950">
                 Por que <span className="text-gold-500">escolher</span> a Brasilian Dubai?
               </h2>
               <p className="text-slate-950 text-lg font-semibold">
