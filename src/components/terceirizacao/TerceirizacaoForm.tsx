@@ -1,47 +1,53 @@
-
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Button } from '@/components/ui/button';
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/components/ui/form';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useToast } from '@/hooks/use-toast';
 import ProductImageSelector from './ProductImageSelector';
 import { productTypes, bottleTypes, bottleSizes, quantityRanges } from './ProductSelectionData';
-
 const formSchema = z.object({
-  nome: z.string().min(2, { message: 'O nome precisa ter pelo menos 2 caracteres' }),
-  email: z.string().email({ message: 'Email inválido' }),
-  telefone: z.string().min(10, { message: 'Telefone inválido' }),
+  nome: z.string().min(2, {
+    message: 'O nome precisa ter pelo menos 2 caracteres'
+  }),
+  email: z.string().email({
+    message: 'Email inválido'
+  }),
+  telefone: z.string().min(10, {
+    message: 'Telefone inválido'
+  }),
   empresa: z.string().optional(),
-  tipoProduto: z.string().min(1, { message: 'Selecione um tipo de produto' }),
-  tipoFrasco: z.string().min(1, { message: 'Selecione um tipo de frasco' }),
-  tamanhoFrasco: z.string().min(1, { message: 'Selecione um tamanho de frasco' }),
-  quantidade: z.string().min(1, { message: 'Informe a quantidade desejada' }),
-  descricao: z.string().min(10, { message: 'Descreva com mais detalhes o seu pedido' }),
+  tipoProduto: z.string().min(1, {
+    message: 'Selecione um tipo de produto'
+  }),
+  tipoFrasco: z.string().min(1, {
+    message: 'Selecione um tipo de frasco'
+  }),
+  tamanhoFrasco: z.string().min(1, {
+    message: 'Selecione um tamanho de frasco'
+  }),
+  quantidade: z.string().min(1, {
+    message: 'Informe a quantidade desejada'
+  }),
+  descricao: z.string().min(10, {
+    message: 'Descreva com mais detalhes o seu pedido'
+  }),
   rotuloPersonalizado: z.boolean().default(false),
   fragrancia: z.string().optional(),
   aceiteTermos: z.boolean().refine(val => val === true, {
-    message: 'Você precisa aceitar os termos para continuar',
-  }),
+    message: 'Você precisa aceitar os termos para continuar'
+  })
 });
-
 type FormData = z.infer<typeof formSchema>;
-
 const TerceirizacaoForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const { toast } = useToast();
-
+  const {
+    toast
+  } = useToast();
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -56,29 +62,24 @@ const TerceirizacaoForm = () => {
       descricao: '',
       rotuloPersonalizado: false,
       fragrancia: '',
-      aceiteTermos: false,
-    },
+      aceiteTermos: false
+    }
   });
-
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
-    
+
     // Simulating API call with timeout
     setTimeout(() => {
       console.log('Form data submitted:', data);
-      
       toast({
         title: "Solicitação enviada!",
-        description: "Recebemos seu pedido e entraremos em contato em breve.",
+        description: "Recebemos seu pedido e entraremos em contato em breve."
       });
-      
       form.reset();
       setIsSubmitting(false);
     }, 1500);
   };
-
-  return (
-    <div className="bg-caldeira-900 p-6 rounded-lg border border-gold-500/20">
+  return <div className="p-6 rounded-lg border border-gold-500/20 bg-slate-50">
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           {/* Informações de Contato */}
@@ -88,141 +89,89 @@ const TerceirizacaoForm = () => {
             </h3>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <FormField
-                control={form.control}
-                name="nome"
-                render={({ field }) => (
-                  <FormItem>
+              <FormField control={form.control} name="nome" render={({
+              field
+            }) => <FormItem>
                     <FormLabel>Nome Completo</FormLabel>
                     <FormControl>
                       <Input placeholder="Seu nome" {...field} />
                     </FormControl>
                     <FormMessage />
-                  </FormItem>
-                )}
-              />
+                  </FormItem>} />
               
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
+              <FormField control={form.control} name="email" render={({
+              field
+            }) => <FormItem>
                     <FormLabel>Email</FormLabel>
                     <FormControl>
                       <Input placeholder="seu-email@exemplo.com" type="email" {...field} />
                     </FormControl>
                     <FormMessage />
-                  </FormItem>
-                )}
-              />
+                  </FormItem>} />
               
-              <FormField
-                control={form.control}
-                name="telefone"
-                render={({ field }) => (
-                  <FormItem>
+              <FormField control={form.control} name="telefone" render={({
+              field
+            }) => <FormItem>
                     <FormLabel>Telefone</FormLabel>
                     <FormControl>
                       <Input placeholder="(00) 00000-0000" {...field} />
                     </FormControl>
                     <FormMessage />
-                  </FormItem>
-                )}
-              />
+                  </FormItem>} />
               
-              <FormField
-                control={form.control}
-                name="empresa"
-                render={({ field }) => (
-                  <FormItem>
+              <FormField control={form.control} name="empresa" render={({
+              field
+            }) => <FormItem>
                     <FormLabel>Empresa (opcional)</FormLabel>
                     <FormControl>
                       <Input placeholder="Nome da sua empresa" {...field} />
                     </FormControl>
                     <FormMessage />
-                  </FormItem>
-                )}
-              />
+                  </FormItem>} />
             </div>
           </div>
           
-          {/* Detalhes do Produto com Seleção de Imagem em Carrossel */}
+          {/* Detalhes do Produto com Seleção de Imagem */}
           <div className="space-y-6">
             <h3 className="text-lg font-medium text-gold-500 border-b border-gold-500/20 pb-2">
               Detalhes do Produto
             </h3>
             
-            <FormField
-              control={form.control}
-              name="tipoProduto"
-              render={({ field }) => (
-                <FormItem>
+            <FormField control={form.control} name="tipoProduto" render={({
+            field
+          }) => <FormItem>
                   <FormControl>
-                    <ProductImageSelector 
-                      options={productTypes}
-                      value={field.value}
-                      onChange={field.onChange}
-                      label="Selecione o Tipo de Produto"
-                    />
+                    <ProductImageSelector options={productTypes} value={field.value} onChange={field.onChange} label="Selecione o Tipo de Produto" />
                   </FormControl>
                   <FormMessage />
-                </FormItem>
-              )}
-            />
+                </FormItem>} />
             
-            <FormField
-              control={form.control}
-              name="tipoFrasco"
-              render={({ field }) => (
-                <FormItem>
+            <FormField control={form.control} name="tipoFrasco" render={({
+            field
+          }) => <FormItem>
                   <FormControl>
-                    <ProductImageSelector 
-                      options={bottleTypes}
-                      value={field.value}
-                      onChange={field.onChange}
-                      label="Selecione o Tipo de Frasco"
-                    />
+                    <ProductImageSelector options={bottleTypes} value={field.value} onChange={field.onChange} label="Selecione o Tipo de Frasco" />
                   </FormControl>
                   <FormMessage />
-                </FormItem>
-              )}
-            />
+                </FormItem>} />
             
-            <FormField
-              control={form.control}
-              name="tamanhoFrasco"
-              render={({ field }) => (
-                <FormItem>
+            <FormField control={form.control} name="tamanhoFrasco" render={({
+            field
+          }) => <FormItem>
                   <FormControl>
-                    <ProductImageSelector 
-                      options={bottleSizes}
-                      value={field.value}
-                      onChange={field.onChange}
-                      label="Selecione o Tamanho do Frasco"
-                    />
+                    <ProductImageSelector options={bottleSizes} value={field.value} onChange={field.onChange} label="Selecione o Tamanho do Frasco" />
                   </FormControl>
                   <FormMessage />
-                </FormItem>
-              )}
-            />
+                </FormItem>} />
             
-            <FormField
-              control={form.control}
-              name="quantidade"
-              render={({ field }) => (
-                <FormItem>
+            <FormField control={form.control} name="quantidade" render={({
+            field
+          }) => <FormItem>
                   <FormControl>
-                    <ProductImageSelector 
-                      options={quantityRanges}
-                      value={field.value}
-                      onChange={field.onChange}
-                      label="Selecione a Quantidade"
-                    />
+                    <ProductImageSelector options={quantityRanges} value={field.value} onChange={field.onChange} label="Selecione a Quantidade" />
                   </FormControl>
                   <FormMessage />
-                </FormItem>
-              )}
-            />
+                </FormItem>} />
           </div>
           
           {/* Detalhes adicionais */}
@@ -231,88 +180,56 @@ const TerceirizacaoForm = () => {
               Detalhes Adicionais
             </h3>
             
-            <FormField
-              control={form.control}
-              name="fragrancia"
-              render={({ field }) => (
-                <FormItem>
+            <FormField control={form.control} name="fragrancia" render={({
+            field
+          }) => <FormItem>
                   <FormLabel>Fragrância (opcional)</FormLabel>
                   <FormControl>
                     <Input placeholder="Descreva a fragrância desejada" {...field} />
                   </FormControl>
                   <FormMessage />
-                </FormItem>
-              )}
-            />
+                </FormItem>} />
             
-            <FormField
-              control={form.control}
-              name="rotuloPersonalizado"
-              render={({ field }) => (
-                <FormItem className="flex flex-row items-start space-x-3 space-y-0 py-2">
+            <FormField control={form.control} name="rotuloPersonalizado" render={({
+            field
+          }) => <FormItem className="flex flex-row items-start space-x-3 space-y-0 py-2">
                   <FormControl>
-                    <Checkbox
-                      checked={field.value}
-                      onCheckedChange={field.onChange}
-                    />
+                    <Checkbox checked={field.value} onCheckedChange={field.onChange} />
                   </FormControl>
                   <div className="space-y-1 leading-none">
                     <FormLabel>Preciso de rótulo personalizado</FormLabel>
                   </div>
-                </FormItem>
-              )}
-            />
+                </FormItem>} />
             
-            <FormField
-              control={form.control}
-              name="descricao"
-              render={({ field }) => (
-                <FormItem>
+            <FormField control={form.control} name="descricao" render={({
+            field
+          }) => <FormItem>
                   <FormLabel>Descrição do Pedido</FormLabel>
                   <FormControl>
-                    <Textarea 
-                      placeholder="Descreva detalhes adicionais sobre o produto desejado, incluindo necessidades específicas, finalidade do produto, etc."
-                      className="h-32"
-                      {...field} 
-                    />
+                    <Textarea placeholder="Descreva detalhes adicionais sobre o produto desejado, incluindo necessidades específicas, finalidade do produto, etc." className="h-32" {...field} />
                   </FormControl>
                   <FormMessage />
-                </FormItem>
-              )}
-            />
+                </FormItem>} />
             
-            <FormField
-              control={form.control}
-              name="aceiteTermos"
-              render={({ field }) => (
-                <FormItem className="flex flex-row items-start space-x-3 space-y-0 py-2">
+            <FormField control={form.control} name="aceiteTermos" render={({
+            field
+          }) => <FormItem className="flex flex-row items-start space-x-3 space-y-0 py-2">
                   <FormControl>
-                    <Checkbox
-                      checked={field.value}
-                      onCheckedChange={field.onChange}
-                    />
+                    <Checkbox checked={field.value} onCheckedChange={field.onChange} />
                   </FormControl>
                   <div className="space-y-1 leading-none">
                     <FormLabel>
                       Concordo com os termos de serviço e política de privacidade
                     </FormLabel>
                   </div>
-                </FormItem>
-              )}
-            />
+                </FormItem>} />
           </div>
           
-          <Button 
-            type="submit" 
-            className="w-full bg-gold-500 text-black hover:bg-gold-600" 
-            disabled={isSubmitting}
-          >
+          <Button type="submit" className="w-full bg-gold-500 text-black hover:bg-gold-600" disabled={isSubmitting}>
             {isSubmitting ? "Enviando..." : "Enviar Solicitação"}
           </Button>
         </form>
       </Form>
-    </div>
-  );
+    </div>;
 };
-
 export default TerceirizacaoForm;
