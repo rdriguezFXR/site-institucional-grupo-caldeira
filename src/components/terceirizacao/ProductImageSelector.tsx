@@ -1,5 +1,4 @@
 
-import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import {
   Carousel,
@@ -38,21 +37,14 @@ const ProductImageSelector = ({
             <CarouselItem key={option.id} className="sm:basis-1/2 md:basis-1/3 lg:basis-1/4 pl-4">
               <div
                 className={cn(
-                  "cursor-pointer rounded-lg border-2 p-2 transition-all h-full",
+                  "cursor-pointer rounded-lg border-2 p-4 transition-all h-full flex items-center justify-center",
                   value === option.id
                     ? "border-gold-500 bg-gold-500/10"
                     : "border-gray-700 hover:border-gray-500"
                 )}
                 onClick={() => onChange(option.id)}
               >
-                <div className="aspect-square relative overflow-hidden rounded-md mb-2">
-                  <img
-                    src={option.image}
-                    alt={option.alt}
-                    className="object-cover w-full h-full"
-                  />
-                </div>
-                <p className="text-sm text-center font-medium text-white">
+                <p className="text-base font-medium text-center text-white">
                   {option.name}
                 </p>
               </div>
