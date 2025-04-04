@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Calendar } from "lucide-react";
@@ -10,6 +11,7 @@ interface ProductLaunch {
   description: string;
   date: string;
   image?: string;
+  link?: string;
 }
 
 interface UserUpcomingProductsProps {
@@ -28,6 +30,11 @@ const UserUpcomingProducts: React.FC<UserUpcomingProductsProps> = ({ launches })
           <p className="text-muted-foreground text-center py-6">
             Não há lançamentos programados no momento.
           </p>
+          <div className="text-center">
+            <Link to="/agora-sou" className="text-gold-500 hover:underline">
+              Confira nossa linha de produtos Agora Sou
+            </Link>
+          </div>
         </CardContent>
       </Card>
     );
@@ -50,7 +57,15 @@ const UserUpcomingProducts: React.FC<UserUpcomingProductsProps> = ({ launches })
                 </AvatarFallback>
               </Avatar>
               <div className="space-y-1">
-                <h4 className="font-medium">{launch.name}</h4>
+                <h4 className="font-medium">
+                  {launch.link ? (
+                    <Link to={launch.link} className="hover:text-gold-500 transition-colors">
+                      {launch.name}
+                    </Link>
+                  ) : (
+                    launch.name
+                  )}
+                </h4>
                 <p className="text-sm text-muted-foreground">{launch.description}</p>
                 <div className="flex items-center text-sm text-muted-foreground">
                   <Calendar className="mr-1 h-4 w-4" />
@@ -59,6 +74,11 @@ const UserUpcomingProducts: React.FC<UserUpcomingProductsProps> = ({ launches })
               </div>
             </div>
           ))}
+        </div>
+        <div className="mt-4 text-center">
+          <Link to="/agora-sou" className="text-gold-500 hover:underline">
+            Ver todos os produtos Agora Sou
+          </Link>
         </div>
       </CardContent>
     </Card>

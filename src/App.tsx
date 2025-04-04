@@ -16,6 +16,7 @@ import AdminLogin from "./pages/AdminLogin";
 import Dashboard from "./pages/Dashboard";
 import AdminDashboard from "./pages/AdminDashboard";
 import OrderDetail from "./pages/OrderDetail";
+import AgoraSouPage from "./pages/AgoraSouPage";
 
 const queryClient = new QueryClient();
 
@@ -33,6 +34,7 @@ const App = () => (
             <Route path="/empresas/:companySlug" element={<CompanyDetail />} />
             <Route path="/revendedores" element={<Revendedores />} />
             <Route path="/contato" element={<Contato />} />
+            <Route path="/agora-sou" element={<AgoraSouPage />} />
             
             {/* Authentication */}
             <Route path="/login" element={<Login />} />
