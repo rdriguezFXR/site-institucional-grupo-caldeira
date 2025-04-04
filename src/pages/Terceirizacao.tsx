@@ -29,7 +29,7 @@ const Terceirizacao = () => {
         </section>
 
         {/* Serviços Section */}
-        <section className="py-16 bg-black">
+        <section className="py-16 bg-slate-50">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold text-white mb-4">
@@ -43,70 +43,70 @@ const Terceirizacao = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {/* Card 1 */}
-              <div className="bg-caldeira-900 rounded-lg p-6 border border-gold-500/10 hover:border-gold-500/30 transition-all duration-300">
+              <div className="rounded-lg p-6 border border-gold-500/10 hover:border-gold-500/30 transition-all duration-300 bg-gray-500">
                 <h3 className="text-xl font-semibold text-gold-500 mb-4">Cosméticos Capilares</h3>
                 <ul className="space-y-3">
                   <li className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-gold-500 mr-2 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-300">Shampoos para diferentes tipos de cabelo</span>
+                    <span className="text-slate-950 ">Shampoos para diferentes tipos de cabelo</span>
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-gold-500 mr-2 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-300">Condicionadores e máscaras de hidratação</span>
+                    <span className="text-slate-950">Condicionadores e máscaras de hidratação</span>
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-gold-500 mr-2 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-300">Tratamentos específicos (anti-queda, pós-química)</span>
+                    <span className="text-slate-950">Tratamentos específicos (anti-queda, pós-química)</span>
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-gold-500 mr-2 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-300">Leave-ins e finalizadores</span>
+                    <span className="font-normal text-slate-950">Leave-ins e finalizadores</span>
                   </li>
                 </ul>
               </div>
 
               {/* Card 2 */}
-              <div className="bg-caldeira-900 rounded-lg p-6 border border-gold-500/10 hover:border-gold-500/30 transition-all duration-300">
+              <div className="rounded-lg p-6 border border-gold-500/10 hover:border-gold-500/30 transition-all duration-300 bg-gray-500">
                 <h3 className="text-xl font-semibold text-gold-500 mb-4">Dermocosméticos</h3>
                 <ul className="space-y-3">
                   <li className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-gold-500 mr-2 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-300">Cremes faciais com ativos específicos</span>
+                    <span className="text-slate-950">Cremes faciais com ativos específicos</span>
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-gold-500 mr-2 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-300">Produtos anti-idade e antissinais</span>
+                    <span className="text-slate-950">Produtos anti-idade e antissinais</span>
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-gold-500 mr-2 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-300">Hidratantes corporais com tecnologia avançada</span>
+                    <span className="text-slate-950">Hidratantes corporais com tecnologia avançada</span>
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-gold-500 mr-2 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-300">Produtos para pele sensível e tratamentos específicos</span>
+                    <span className="text-slate-950">Produtos para pele sensível e tratamentos específicos</span>
                   </li>
                 </ul>
               </div>
 
               {/* Card 3 */}
-              <div className="bg-caldeira-900 rounded-lg p-6 border border-gold-500/10 hover:border-gold-500/30 transition-all duration-300">
+              <div className="rounded-lg p-6 border border-gold-500/10 hover:border-gold-500/30 transition-all duration-300 bg-gray-500">
                 <h3 className="text-xl font-semibold text-gold-500 mb-4">Perfumaria</h3>
                 <ul className="space-y-3">
                   <li className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-gold-500 mr-2 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-300">Perfumes de colônia e eau de parfum</span>
+                    <span className="text-slate-950">Perfumes de colônia e eau de parfum</span>
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-gold-500 mr-2 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-300">Body sprays e desodorantes</span>
+                    <span className="text-slate-950">Body sprays e desodorantes</span>
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-gold-500 mr-2 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-300">Desenvolvimento de fragrâncias exclusivas</span>
+                    <span className="text-slate-950">Desenvolvimento de fragrâncias exclusivas</span>
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-gold-500 mr-2 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-300">Home fragrances e difusores</span>
+                    <span className="text-slate-950">Home fragrances e difusores</span>
                   </li>
                 </ul>
               </div>
