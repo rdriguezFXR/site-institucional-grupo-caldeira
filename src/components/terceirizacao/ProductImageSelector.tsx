@@ -1,6 +1,13 @@
 
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel';
 
 type ImageOption = {
   id: string;
@@ -25,31 +32,36 @@ const ProductImageSelector = ({
   return (
     <div className="space-y-3">
       <h3 className="font-medium text-white">{label}</h3>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-        {options.map((option) => (
-          <div
-            key={option.id}
-            className={cn(
-              "cursor-pointer rounded-lg border-2 p-2 transition-all",
-              value === option.id
-                ? "border-gold-500 bg-gold-500/10"
-                : "border-gray-700 hover:border-gray-500"
-            )}
-            onClick={() => onChange(option.id)}
-          >
-            <div className="aspect-square relative overflow-hidden rounded-md mb-2">
-              <img
-                src={option.image}
-                alt={option.alt}
-                className="object-cover w-full h-full"
-              />
-            </div>
-            <p className="text-sm text-center font-medium text-white">
-              {option.name}
-            </p>
-          </div>
-        ))}
-      </div>
+      <Carousel className="w-full">
+        <CarouselContent>
+          {options.map((option) => (
+            <CarouselItem key={option.id} className="sm:basis-1/2 md:basis-1/3 lg:basis-1/4 pl-4">
+              <div
+                className={cn(
+                  "cursor-pointer rounded-lg border-2 p-2 transition-all h-full",
+                  value === option.id
+                    ? "border-gold-500 bg-gold-500/10"
+                    : "border-gray-700 hover:border-gray-500"
+                )}
+                onClick={() => onChange(option.id)}
+              >
+                <div className="aspect-square relative overflow-hidden rounded-md mb-2">
+                  <img
+                    src={option.image}
+                    alt={option.alt}
+                    className="object-cover w-full h-full"
+                  />
+                </div>
+                <p className="text-sm text-center font-medium text-white">
+                  {option.name}
+                </p>
+              </div>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious className="bg-gold-500 text-black hover:bg-gold-600 -left-4 md:-left-6" />
+        <CarouselNext className="bg-gold-500 text-black hover:bg-gold-600 -right-4 md:-right-6" />
+      </Carousel>
     </div>
   );
 };

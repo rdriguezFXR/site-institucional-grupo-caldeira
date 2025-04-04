@@ -146,7 +146,7 @@ const TerceirizacaoForm = () => {
             </div>
           </div>
           
-          {/* Detalhes do Produto com Seleção de Imagem */}
+          {/* Detalhes do Produto com Seleção de Imagem em Carrossel */}
           <div className="space-y-6">
             <h3 className="text-lg font-medium text-gold-500 border-b border-gold-500/20 pb-2">
               Detalhes do Produto
