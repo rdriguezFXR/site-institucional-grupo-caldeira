@@ -1,20 +1,11 @@
-
 import { cn } from '@/lib/utils';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from '@/components/ui/carousel';
-
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 type ImageOption = {
   id: string;
   name: string;
   image: string;
   alt: string;
 };
-
 interface ProductImageSelectorProps {
   options: ImageOption[];
   value: string;
@@ -22,59 +13,37 @@ interface ProductImageSelectorProps {
   label: string;
   isQuantitySelector?: boolean;
 }
-
 const ProductImageSelector = ({
   options,
   value,
   onChange,
   label,
-  isQuantitySelector = false,
+  isQuantitySelector = false
 }: ProductImageSelectorProps) => {
-  return (
-    <div className="space-y-3">
+  return <div className="space-y-3">
       <h3 className="font-medium text-black">{label}</h3>
       <Carousel className="w-full">
         <CarouselContent>
-          {options.map((option) => (
-            <CarouselItem key={option.id} className="sm:basis-1/2 md:basis-1/3 lg:basis-1/4 pl-4">
-              <div
-                className={cn(
-                  "cursor-pointer rounded-lg border-2 p-2 transition-all h-full",
-                  value === option.id
-                    ? "border-gold-500 bg-gold-500/10"
-                    : "border-gray-700 hover:border-gray-500"
-                )}
-                onClick={() => onChange(option.id)}
-              >
-                {isQuantitySelector ? (
-                  <div className="flex items-center justify-center h-full p-3">
-                    <p className="text-base font-medium text-center text-white">
+          {options.map(option => <CarouselItem key={option.id} className="sm:basis-1/2 md:basis-1/3 lg:basis-1/4 pl-4">
+              <div className={cn("cursor-pointer rounded-lg border-2 p-2 transition-all h-full", value === option.id ? "border-gold-500 bg-gold-500/10" : "border-gray-700 hover:border-gray-500")} onClick={() => onChange(option.id)}>
+                {isQuantitySelector ? <div className="flex items-center justify-center h-full p-3 bg-slate-50">
+                    <p className="font-medium text-slate-950 text-base text-center">
                       {option.name}
                     </p>
-                  </div>
-                ) : (
-                  <>
+                  </div> : <>
                     <div className="aspect-square relative overflow-hidden rounded-md mb-2">
-                      <img
-                        src={option.image}
-                        alt={option.alt}
-                        className="object-cover w-full h-full"
-                      />
+                      <img src={option.image} alt={option.alt} className="object-cover w-full h-full" />
                     </div>
                     <p className="text-sm text-center font-medium text-white">
                       {option.name}
                     </p>
-                  </>
-                )}
+                  </>}
               </div>
-            </CarouselItem>
-          ))}
+            </CarouselItem>)}
         </CarouselContent>
         <CarouselPrevious className="bg-gold-500 text-black hover:bg-gold-600 -left-4 md:-left-6" />
         <CarouselNext className="bg-gold-500 text-black hover:bg-gold-600 -right-4 md:-right-6" />
       </Carousel>
-    </div>
-  );
+    </div>;
 };
-
 export default ProductImageSelector;
