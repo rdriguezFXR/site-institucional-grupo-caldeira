@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -9,6 +10,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useToast } from '@/hooks/use-toast';
 import ProductImageSelector from './ProductImageSelector';
+import BottleSizeComparison from './BottleSizeComparison';
 import { productTypes, bottleTypes, bottleSizes, quantityRanges } from './ProductSelectionData';
 
 const formSchema = z.object({
@@ -166,6 +168,9 @@ const TerceirizacaoForm = () => {
                   </FormControl>
                   <FormMessage />
                 </FormItem>} />
+            
+            {/* Add bottle size comparison illustration */}
+            <BottleSizeComparison />
             
             <FormField control={form.control} name="quantidade" render={({
             field
