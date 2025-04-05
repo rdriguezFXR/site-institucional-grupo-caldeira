@@ -115,8 +115,8 @@ const Terceirizacao = () => {
         </section>
 
         {/* Why Choose Us Section */}
-        <section className="py-16 bg-slate-50">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 bg-slate-50">
+        <section className="py-16 bg-caldeira-950">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mx-auto text-center mb-12">
               <h2 className="text-3xl font-bold text-white mb-4">
                 Por que <span className="text-gold-500">escolher</span> a Brasilian Dubai?
@@ -134,8 +134,8 @@ const Terceirizacao = () => {
                     <ArrowRight className="h-6 w-6 text-gold-500" />
                   </div>
                   <div className="bg-gold-500">
-                    <h3 className="font-semibold mb-2 text-slate-950 text-2xl mx-[10px]">Expertise no Mercado</h3>
-                    <p className="text-zinc-950 mx-[10px] my-[10px]">
+                    <h3 className="text-xl font-semibold mb-2 text-slate-950">Expertise no Mercado</h3>
+                    <p className="text-gray-400">
                       Contamos com uma equipe de especialistas em desenvolvimento de produtos 
                       cosméticos e conhecemos profundamente o mercado.
                     </p>
@@ -147,8 +147,8 @@ const Terceirizacao = () => {
                     <ArrowRight className="h-6 w-6 text-gold-500" />
                   </div>
                   <div className="bg-gold-500">
-                    <h3 className="text-xl font-semibold mb-2 text-zinc-950">Processos Regulatórios</h3>
-                    <p className="text-zinc-950">
+                    <h3 className="font-semibold mb-2 mx-[10px] text-zinc-950 text-2xl">Processos Regulatórios</h3>
+                    <p className="mx-[10px] text-zinc-950 my-[10px] py-0">
                       Cuidamos de toda a documentação e processos junto à ANVISA, 
                       garantindo que seus produtos atendam às exigências legais.
                     </p>
@@ -159,9 +159,9 @@ const Terceirizacao = () => {
                   <div className="bg-gold-500/10 rounded-full p-2">
                     <ArrowRight className="h-6 w-6 text-gold-500" />
                   </div>
-                  <div className=" bg-gold-500 ">
-                    <h3 className="text-xl font-semibold mb-2 text-zinc-950">Personalização Total</h3>
-                    <p className="text-zinc-950">
+                  <div className="bg-gold-500">
+                    <h3 className="font-semibold mb-2 text-2xl text-zinc-950 mx-[10px]">Personalização Total</h3>
+                    <p className="text-zinc-950 mx-[10px] my-[10px]">
                       Desenvolvemos produtos totalmente personalizados para sua marca, 
                       desde a fórmula até a embalagem.
                     </p>
@@ -170,13 +170,13 @@ const Terceirizacao = () => {
               </div>
 
               <div className="space-y-6">
-                <div className="flex items-start space-x-4">
+                <div className="flex items-start space-x-4 mx-0 my-0">
                   <div className="bg-gold-500/10 rounded-full p-2">
                     <ArrowRight className="h-6 w-6 text-gold-500" />
                   </div>
                   <div className="bg-gold-500">
-                    <h3 className="text-xl font-semibold mb-2 text-zinc-950">Matérias-Primas Premium</h3>
-                    <p className="text-zinc-950">
+                    <h3 className="font-semibold mb-2 mx-[10px] text-zinc-950 text-2xl">Matérias-Primas Premium</h3>
+                    <p className="my-[10px] mx-[10px] text-zinc-950">
                       Utilizamos apenas insumos de alta qualidade, selecionados 
                       rigorosamente para garantir produtos eficazes e seguros.
                     </p>
@@ -188,8 +188,8 @@ const Terceirizacao = () => {
                     <ArrowRight className="h-6 w-6 text-gold-500" />
                   </div>
                   <div className="bg-gold-500">
-                    <h3 className="text-xl font-semibold mb-2 text-zinc-950">Logística Integrada</h3>
-                    <p className="text-zinc-950">
+                    <h3 className="font-semibold mb-2 mx-[10px] text-zinc-950 text-2xl">Logística Integrada</h3>
+                    <p className="mx-[10px] my-[10px] text-zinc-950">
                       Oferecemos opções de logística completa para seus produtos, 
                       permitindo que você se concentre apenas nas vendas.
                     </p>
@@ -201,8 +201,8 @@ const Terceirizacao = () => {
                     <ArrowRight className="h-6 w-6 text-gold-500" />
                   </div>
                   <div className="bg-gold-500">
-                    <h3 className="text-xl font-semibold mb-2 text-zinc-950">Suporte Contínuo</h3>
-                    <p className="text-zinc-950">
+                    <h3 className="mb-2 mx-[10px] font-semibold text-2xl text-zinc-950">Suporte Contínuo</h3>
+                    <p className="mx-[10px] text-zinc-950 my-[10px]">
                       Nossa equipe está sempre disponível para dar suporte em todas as 
                       etapas, desde o desenvolvimento até a pós-venda.
                     </p>
