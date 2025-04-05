@@ -45,7 +45,7 @@ const mockDatabase = {
 };
 
 // Helper function to get an image URL based on the selected option
-const getImageUrl = (type: string, id: string) => {
+const getImageUrl = (type: string, id: string = '') => {
   switch (type) {
     case 'product':
       return `/images/products/${id === 'outro' ? 'other' : id}.jpg`;
@@ -58,14 +58,15 @@ const getImageUrl = (type: string, id: string) => {
   }
 };
 
-// Interface for the component props
+// Interface for the component props - making fields optional to match what's coming from the form
 interface CostEstimatePreviewProps {
   formData: {
-    tipoProduto: string;
-    tipoFrasco: string;
-    tamanhoFrasco: string;
-    quantidade: string;
-    rotuloPersonalizado: boolean;
+    tipoProduto?: string;
+    tipoFrasco?: string;
+    tamanhoFrasco?: string;
+    quantidade?: string;
+    rotuloPersonalizado?: boolean;
+    fragrancia?: string;
     [key: string]: any;
   };
 }
@@ -73,11 +74,17 @@ interface CostEstimatePreviewProps {
 export const CostEstimatePreview = ({ formData }: CostEstimatePreviewProps) => {
   // Calculate cost estimate
   const calculateCost = () => {
-    const product = mockDatabase.productTypes[formData.tipoProduto as keyof typeof mockDatabase.productTypes] || mockDatabase.productTypes.outro;
-    const bottle = mockDatabase.bottleTypes[formData.tipoFrasco as keyof typeof mockDatabase.bottleTypes] || mockDatabase.bottleTypes.plastico;
-    const size = mockDatabase.bottleSizes[formData.tamanhoFrasco as keyof typeof mockDatabase.bottleSizes] || mockDatabase.bottleSizes['100ml'];
-    const quantity = mockDatabase.quantities[formData.quantidade as keyof typeof mockDatabase.quantities] || mockDatabase.quantities['1-100'];
-    const rotulo = mockDatabase.rotuloPersonalizado[String(formData.rotuloPersonalizado) as keyof typeof mockDatabase.rotuloPersonalizado];
+    const tipoProduto = formData.tipoProduto || 'outro';
+    const tipoFrasco = formData.tipoFrasco || 'plastico';
+    const tamanhoFrasco = formData.tamanhoFrasco || '100ml';
+    const quantidade = formData.quantidade || '1-100';
+    const rotuloPersonalizado = !!formData.rotuloPersonalizado;
+
+    const product = mockDatabase.productTypes[tipoProduto as keyof typeof mockDatabase.productTypes] || mockDatabase.productTypes.outro;
+    const bottle = mockDatabase.bottleTypes[tipoFrasco as keyof typeof mockDatabase.bottleTypes] || mockDatabase.bottleTypes.plastico;
+    const size = mockDatabase.bottleSizes[tamanhoFrasco as keyof typeof mockDatabase.bottleSizes] || mockDatabase.bottleSizes['100ml'];
+    const quantity = mockDatabase.quantities[quantidade as keyof typeof mockDatabase.quantities] || mockDatabase.quantities['1-100'];
+    const rotulo = mockDatabase.rotuloPersonalizado[String(rotuloPersonalizado) as keyof typeof mockDatabase.rotuloPersonalizado];
 
     const basePrice = product.basePrice;
     const bottleMultiplier = bottle.priceMultiplier;
@@ -111,7 +118,7 @@ export const CostEstimatePreview = ({ formData }: CostEstimatePreviewProps) => {
   };
 
   // Get product type name
-  const getProductTypeName = (id: string) => {
+  const getProductTypeName = (id: string = '') => {
     const productType = [
       { id: 'shampoo', name: 'Shampoo' },
       { id: 'condicionador', name: 'Condicionador' },
@@ -121,11 +128,11 @@ export const CostEstimatePreview = ({ formData }: CostEstimatePreviewProps) => {
       { id: 'outro', name: 'Outro' },
     ].find(item => item.id === id);
     
-    return productType ? productType.name : id;
+    return productType ? productType.name : id || 'Outro';
   };
 
   // Get bottle type name
-  const getBottleTypeName = (id: string) => {
+  const getBottleTypeName = (id: string = '') => {
     const bottleType = [
       { id: 'pet', name: 'PET' },
       { id: 'vidro', name: 'Vidro' },
@@ -133,7 +140,7 @@ export const CostEstimatePreview = ({ formData }: CostEstimatePreviewProps) => {
       { id: 'aluminio', name: 'Alumínio' },
     ].find(item => item.id === id);
     
-    return bottleType ? bottleType.name : id;
+    return bottleType ? bottleType.name : id || 'Plástico';
   };
 
   return (
@@ -156,7 +163,7 @@ export const CostEstimatePreview = ({ formData }: CostEstimatePreviewProps) => {
               <p className="text-lg font-medium">{getProductTypeName(formData.tipoProduto)}</p>
               <div className="flex items-center text-sm text-gray-500 mt-1">
                 <Package className="w-4 h-4 mr-1" />
-                <span>Frasco: {getBottleTypeName(formData.tipoFrasco)}, {formData.tamanhoFrasco}</span>
+                <span>Frasco: {getBottleTypeName(formData.tipoFrasco)}, {formData.tamanhoFrasco || '100ml'}</span>
               </div>
               <div className="flex items-center text-sm text-gray-500 mt-1">
                 {formData.rotuloPersonalizado && (
@@ -173,7 +180,7 @@ export const CostEstimatePreview = ({ formData }: CostEstimatePreviewProps) => {
             <h4 className="font-medium">Pedido</h4>
             <div className="flex items-center justify-between py-2 px-3 bg-gray-50 rounded-md">
               <span className="text-gray-600">Quantidade:</span>
-              <span className="font-medium">{formData.quantidade}</span>
+              <span className="font-medium">{formData.quantidade || '1-100'}</span>
             </div>
             {formData.fragrancia && (
               <div className="flex items-center justify-between py-2 px-3 bg-gray-50 rounded-md">
