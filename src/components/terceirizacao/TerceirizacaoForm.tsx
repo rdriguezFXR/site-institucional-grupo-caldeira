@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -9,9 +8,11 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useToast } from '@/hooks/use-toast';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import ProductImageSelector from './ProductImageSelector';
 import BottleSizeComparison from './BottleSizeComparison';
 import { productTypes, bottleTypes, bottleSizes, quantityRanges } from './ProductSelectionData';
+import { CostEstimatePreview } from './CostEstimatePreview';
 
 const formSchema = z.object({
   nome: z.string().min(2, {
@@ -50,9 +51,9 @@ type FormData = z.infer<typeof formSchema>;
 
 const TerceirizacaoForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const {
-    toast
-  } = useToast();
+  const [showCostPreview, setShowCostPreview] = useState(false);
+  const [formData, setFormData] = useState<FormData | null>(null);
+  const { toast } = useToast();
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -86,7 +87,25 @@ const TerceirizacaoForm = () => {
     }, 1500);
   };
 
-  return <div className="p-6 rounded-lg border border-gold-500/20 bg-slate-50">
+  const handleCostPreview = () => {
+    const currentData = form.getValues();
+    
+    form.trigger().then(isValid => {
+      if (isValid) {
+        setFormData(currentData);
+        setShowCostPreview(true);
+      } else {
+        toast({
+          title: "Formulário incompleto",
+          description: "Por favor, preencha todos os campos obrigatórios para gerar um orçamento prévio.",
+          variant: "destructive"
+        });
+      }
+    });
+  };
+
+  return (
+    <div className="p-6 rounded-lg border border-gold-500/20 bg-slate-50">
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           <div className="space-y-4">
@@ -169,7 +188,6 @@ const TerceirizacaoForm = () => {
                   <FormMessage />
                 </FormItem>} />
             
-            {/* Add bottle size comparison illustration */}
             <BottleSizeComparison />
             
             <FormField control={form.control} name="quantidade" render={({
@@ -238,12 +256,64 @@ const TerceirizacaoForm = () => {
                 </FormItem>} />
           </div>
           
-          <Button type="submit" className="w-full bg-gold-500 text-black hover:bg-gold-600" disabled={isSubmitting}>
-            {isSubmitting ? "Enviando..." : "Enviar Solicitação"}
-          </Button>
+          <div className="flex flex-col md:flex-row gap-4">
+            <Button 
+              type="submit" 
+              className="flex-1 bg-gold-500 text-black hover:bg-gold-600" 
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? "Enviando..." : "Enviar solicitação direta para um revendedor"}
+            </Button>
+            
+            <Button 
+              type="button" 
+              variant="outline" 
+              className="flex-1 border-gold-500 text-gold-500 hover:bg-gold-500/10"
+              onClick={handleCostPreview}
+            >
+              Ver prévia do orçamento
+            </Button>
+          </div>
         </form>
       </Form>
-    </div>;
+
+      <Dialog open={showCostPreview} onOpenChange={setShowCostPreview}>
+        <DialogContent className="max-w-4xl">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold">Prévia do Orçamento</DialogTitle>
+            <DialogDescription>
+              Com base nas informações fornecidas, geramos uma prévia do seu orçamento.
+            </DialogDescription>
+          </DialogHeader>
+          
+          {formData && <CostEstimatePreview formData={formData} />}
+          
+          <DialogFooter className="flex flex-col sm:flex-row gap-2">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowCostPreview(false)}
+              className="sm:flex-1"
+            >
+              Voltar e editar
+            </Button>
+            <Button 
+              className="bg-gold-500 text-black hover:bg-gold-600 sm:flex-1"
+              onClick={() => {
+                toast({
+                  title: "Orçamento solicitado!",
+                  description: "Sua solicitação de orçamento final foi enviada. Entraremos em contato em breve!"
+                });
+                setShowCostPreview(false);
+                form.reset();
+              }}
+            >
+              Solicitar orçamento final
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
 };
 
 export default TerceirizacaoForm;
