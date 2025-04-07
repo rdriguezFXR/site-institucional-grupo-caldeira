@@ -5,7 +5,7 @@ const LikeAbout = () => {
   return <section id="sobre" className="py-20 bg-gray-100">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Sobre a Like</h2>
+          <h2 className="text-3xl mb-4 text-emerald-900 text-center font-bold md:text-5xl">SOBRE A LIKE</h2>
           <p className="text-lg text-gray-600">
             Uma empresa com tradição, inovação e compromisso com o sucesso de seus parceiros
           </p>
@@ -15,14 +15,14 @@ const LikeAbout = () => {
           <div className="lg:w-1/2">
             <div className="relative">
               <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1074&q=80" alt="Presidentes da Like" className="rounded-lg shadow-lg" />
-              <div className="absolute -bottom-6 -left-6 bg-[#357D6C] p-4 rounded-md shadow-lg">
+              <div className="absolute -bottom-6 -left-6 p-4 rounded-md shadow-lg bg-teal-900">
                 <p className="text-white font-semibold">Liderança Visionária</p>
               </div>
             </div>
           </div>
           
           <div className="lg:w-1/2">
-            <h3 className="text-2xl font-bold mb-4 text-[#357D6C]">Nossa História</h3>
+            <h3 className="text-2xl font-bold mb-4 text-emerald-900">Nossa História</h3>
             <p className="text-gray-700 mb-6">
               Nossos presidentes, Jean Caldeira e Luciano Nascimento, são empresários de sucesso que se uniram para criar a Like, 
               uma empresa com quatro grandes fábricas, que garantem produtos de qualidade incomparável no mercado de cosméticos 
@@ -32,7 +32,7 @@ const LikeAbout = () => {
             <div className="space-y-4">
               <div className="flex items-start">
                 <div className="mt-1 mr-4 p-1 bg-[#357D6C]/10 rounded-full">
-                  <Check className="h-5 w-5 text-[#357D6C]" />
+                  <Check className="h-5 w-5 text-[#357D6C] bg-[#0e0e0a]/0" />
                 </div>
                 <p className="text-gray-700">
                   <span className="font-semibold">Indústria Própria:</span> A única empresa do Brasil com quatro unidades fabris próprias.
@@ -62,33 +62,33 @@ const LikeAbout = () => {
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16" id="oportunidade">
           <div className="bg-gradient-to-br from-[#357D6C]/10 to-[#357D6C]/20 p-8 rounded-lg shadow-md">
-            <div className="bg-[#357D6C] w-14 h-14 rounded-full flex items-center justify-center mb-6">
+            <div className="w-14 h-14 rounded-full flex items-center justify-center mb-6 bg-teal-900">
               <Factory className="h-7 w-7 text-white" />
             </div>
             <h3 className="text-xl font-bold mb-3 text-[#357D6C]">Indústria Própria</h3>
-            <p className="text-gray-700">
+            <p className="text-gray-950">
               A única empresa do Brasil com quatro unidades fabris próprias, produzindo cosméticos e nutracêuticos 
               com qualidade e controle total em cada etapa.
             </p>
           </div>
           
           <div className="bg-gradient-to-br from-[#357D6C]/10 to-[#357D6C]/20 p-8 rounded-lg shadow-md">
-            <div className="bg-[#357D6C] w-14 h-14 rounded-full flex items-center justify-center mb-6">
+            <div className="w-14 h-14 rounded-full flex items-center justify-center mb-6 bg-emerald-900">
               <Users className="h-7 w-7 text-white" />
             </div>
             <h3 className="text-xl font-bold mb-3 text-[#357D6C]">Pessoas e Qualidade</h3>
-            <p className="text-gray-700">
+            <p className="text-gray-950">
               Nosso foco é oferecer serviços de marketing multinível de alta qualidade, com compromisso com as pessoas 
               e produtos sustentáveis.
             </p>
           </div>
           
           <div className="bg-gradient-to-br from-[#357D6C]/10 to-[#357D6C]/20 p-8 rounded-lg shadow-md">
-            <div className="bg-[#357D6C] w-14 h-14 rounded-full flex items-center justify-center mb-6">
+            <div className="w-14 h-14 rounded-full flex items-center justify-center mb-6 bg-emerald-900">
               <Heart className="h-7 w-7 text-white" />
             </div>
             <h3 className="text-xl font-bold mb-3 text-[#357D6C]">Valores e Sustentabilidade</h3>
-            <p className="text-gray-700">
+            <p className="text-gray-950">
               Trabalhamos para garantir a satisfação de nossos clientes e parceiros, promovendo o crescimento e 
               sucesso de todos.
             </p>
