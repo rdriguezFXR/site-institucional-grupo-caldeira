@@ -11,6 +11,7 @@ import Sidebar from '../components/dashboard/Sidebar';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
+import { Order, OrderStatus, PaymentStatus } from '@/types/database';
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -69,7 +70,7 @@ const Dashboard = () => {
     orders: [{
       id: 'ORD-1234',
       date: '15/05/2023',
-      status: 'entregue',
+      status: 'entregue' as OrderStatus,
       total: 350.99,
       items: [{
         name: 'Shampoo Dubai',
@@ -85,7 +86,7 @@ const Dashboard = () => {
     }, {
       id: 'ORD-1235',
       date: '10/06/2023',
-      status: 'enviado',
+      status: 'enviado' as OrderStatus,
       total: 420.50,
       items: [{
         name: 'Kit Agora Sou',
@@ -96,7 +97,7 @@ const Dashboard = () => {
     }, {
       id: 'ORD-1236',
       date: '02/07/2023',
-      status: 'processando',
+      status: 'processando' as OrderStatus,
       total: 550.00,
       items: [{
         name: 'Bicosmético Facial Kit',
@@ -111,7 +112,7 @@ const Dashboard = () => {
     payments: [{
       id: 'PAY-1234',
       orderId: 'ORD-1234',
-      status: 'aprovado',
+      status: 'aprovado' as PaymentStatus,
       method: 'Cartão de Crédito',
       date: '15/05/2023',
       amount: 350.99
@@ -134,10 +135,10 @@ const Dashboard = () => {
   const latestOrder = mockUserData?.orders[0];
   
   // Transform quotes to match orders format for UI
-  const quotesAsOrders = quotes.map(quote => ({
+  const quotesAsOrders: Order[] = quotes.map(quote => ({
     id: quote.id,
     date: new Date(quote.created_at).toLocaleDateString('pt-BR'),
-    status: quote.status,
+    status: quote.status as OrderStatus,
     total: 0, // Price would be determined later
     items: [{
       name: `Orçamento: ${quote.product_type}`,
