@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import Sidebar from '../components/dashboard/Sidebar';
 import DashboardStats from '../components/dashboard/DashboardStats';
-import RecentOrders from '../components/dashboard/RecentOrders';
+import RecentOrders from '../components/dashboard/orders/RecentOrders';
 
 const AdminDashboard = () => {
   const [userRole, setUserRole] = useState<string | null>(null);

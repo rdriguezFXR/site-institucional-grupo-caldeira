@@ -2,6 +2,7 @@
 import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle, Clock, Package, Truck } from "lucide-react";
+import { OrderStatus } from '@/types/database';
 
 interface OrderStepProps {
   title: string;
@@ -32,7 +33,7 @@ const OrderStep: React.FC<OrderStepProps> = ({
 };
 
 interface UserOrderProcessProps {
-  status: 'processando' | 'enviado' | 'entregue' | 'cancelado';
+  status: OrderStatus;
   orderDate: string;
   shippingDate?: string;
   deliveryDate?: string;
@@ -44,7 +45,7 @@ const UserOrderProcess: React.FC<UserOrderProcessProps> = ({
   shippingDate, 
   deliveryDate 
 }) => {
-  const isProcessing = ['processando', 'enviado', 'entregue'].includes(status);
+  const isProcessing = ['pendente', 'processando', 'enviado', 'entregue'].includes(status);
   const isShipped = ['enviado', 'entregue'].includes(status);
   const isDelivered = status === 'entregue';
   const isCancelled = status === 'cancelado';
