@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Sidebar from '../components/dashboard/Sidebar';
@@ -86,7 +85,6 @@ const UserQuotes = () => {
         {quotes.length > 0 ? (
           <RecentOrders 
             orders={quotesAsOrders} 
-            showStatus={true} 
             showDetails={true} 
             onOrderClick={(orderId) => navigate(`/dashboard/orcamento/${orderId}`)} 
           />

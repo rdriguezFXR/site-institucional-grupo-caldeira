@@ -58,6 +58,7 @@ interface RecentOrdersProps {
   isAdmin?: boolean;
   orders?: Order[];
   showDetails?: boolean;
+  showStatus?: boolean;
   onOrderClick?: (orderId: string) => void;
 }
 
