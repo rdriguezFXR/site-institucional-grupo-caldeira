@@ -2,8 +2,18 @@
 import { motion } from 'framer-motion';
 
 const LogoShowcase = () => {
+  // Partner logos would be replaced with actual partner logos later
+  const partnerLogos = [
+    { id: 1, name: "Parceiro 1" },
+    { id: 2, name: "Parceiro 2" },
+    { id: 3, name: "Parceiro 3" },
+    { id: 4, name: "Parceiro 4" },
+    { id: 5, name: "Parceiro 5" },
+    { id: 6, name: "Parceiro 6" },
+  ];
+
   return (
-    <section className="py-16 bg-white relative overflow-hidden">
+    <section className="py-16 bg-white relative overflow-hidden border-t border-b border-gray-100">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
           initial={{ opacity: 0 }}
@@ -13,25 +23,25 @@ const LogoShowcase = () => {
           className="text-center mb-12"
         >
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
-            Confiado por <span className="text-gold-500">Grandes Marcas</span>
+            <span className="text-gold-500">+150</span> histórias de sucesso
           </h2>
           <p className="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">
-            Nos orgulhamos de trabalhar com marcas que valorizam qualidade e inovação
+            Empresas que confiam na qualidade e inovação do Grupo Caldeira
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-items-center">
-          {[1, 2, 3, 4].map((index) => (
+        <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12 lg:gap-16">
+          {partnerLogos.map((logo) => (
             <motion.div
-              key={index}
+              key={logo.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              transition={{ duration: 0.5, delay: logo.id * 0.1 }}
               viewport={{ once: true }}
-              className="w-full flex justify-center"
+              className="w-[140px] md:w-[160px] lg:w-[180px] h-16 flex justify-center items-center"
             >
-              <div className="h-24 w-full max-w-[180px] bg-gray-100 rounded-lg flex items-center justify-center">
-                <span className="text-gray-500 font-semibold">Parceiro {index}</span>
+              <div className="w-full h-full flex items-center justify-center">
+                <span className="text-gray-500 font-semibold text-lg">{logo.name}</span>
               </div>
             </motion.div>
           ))}

@@ -22,7 +22,7 @@ const WomensDayBanner = () => {
             {/* Left side icon if needed */}
           </div>
           
-          <p className="text-center flex-1 text-gray-800 font-medium">
+          <p className="text-center flex-1 text-gray-800 font-medium text-base sm:text-lg">
             <span className="hidden sm:inline">🎉 Bem-vindo ao novo portal do </span>
             <span className="font-bold">Grupo Caldeira</span>
             <span className="hidden sm:inline"> - Excelência em terceirização de cosméticos!</span>

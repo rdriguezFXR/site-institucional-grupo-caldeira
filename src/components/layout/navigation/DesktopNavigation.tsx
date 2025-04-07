@@ -1,13 +1,14 @@
 
 import React from 'react';
-import { navigationItems } from './navigationData';
+import { Link } from 'react-router-dom';
+import { navigationData } from './navigationData';
 import NavigationItem from './NavigationItem';
 
 const DesktopNavigation = () => {
   return (
-    <nav className="hidden md:flex space-x-6 text-lg">
-      {navigationItems.map((item) => (
-        <NavigationItem key={item.path} item={item} />
+    <nav className="hidden lg:flex items-center space-x-8">
+      {navigationData.map((item) => (
+        <NavigationItem key={item.id} {...item} />
       ))}
     </nav>
   );
