@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Lightbulb, Flask, Package, Truck } from 'lucide-react';
+import { Lightbulb, Beaker, Package, Truck } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const BrasilianDubaiProcess = () => {
@@ -11,7 +11,7 @@ const BrasilianDubaiProcess = () => {
       description: "Trabalhamos em conjunto para entender sua visão e transformá-la em um conceito viável.",
     },
     {
-      icon: <Flask className="h-10 w-10 text-white" />,
+      icon: <Beaker className="h-10 w-10 text-white" />,
       title: "Desenvolvimento",
       description: "Nossa equipe de químicos cria e testa fórmulas que atendem às suas especificações.",
     },
