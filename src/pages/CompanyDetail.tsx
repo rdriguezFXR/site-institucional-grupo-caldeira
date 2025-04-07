@@ -9,6 +9,7 @@ import GenericCompanyHero from '../components/company/GenericCompanyHero';
 import GenericCompanyInfo from '../components/company/GenericCompanyInfo';
 import AgoraSouPage from '../components/company/AgoraSouPage';
 import LikePage from '../components/company/LikePage';
+import BrasilianDubaiPage from '../components/company/BrasilianDubaiPage';
 import { companies } from '../components/company/CompanyData';
 
 const CompanyDetail = () => {
@@ -41,6 +42,11 @@ const CompanyDetail = () => {
   // Special case for Like - show the dedicated page
   if (companySlug === 'like') {
     return <LikePage />;
+  }
+
+  // Special case for Brasilian Dubai - show the dedicated page
+  if (companySlug === 'brasilian-dubai') {
+    return <BrasilianDubaiPage />;
   }
 
   // Regular company detail page for others
