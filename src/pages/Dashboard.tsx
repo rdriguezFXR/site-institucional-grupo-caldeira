@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import DashboardStats from '../components/dashboard/DashboardStats';
-import RecentOrders from '../components/dashboard/RecentOrders';
+import RecentOrders from '../components/dashboard/orders/RecentOrders';
 import UserOrderProcess from '../components/dashboard/UserOrderProcess';
 import UserPaymentInfo from '../components/dashboard/UserPaymentInfo';
 import UserUpcomingProducts from '../components/dashboard/UserUpcomingProducts';

@@ -1,5 +1,5 @@
 
-export type OrderStatus = 'entregue' | 'enviado' | 'processando' | 'cancelado' | 'pendente';
+export type OrderStatus = 'pendente' | 'processando' | 'enviado' | 'entregue' | 'cancelado';
 export type PaymentStatus = 'processando' | 'aprovado' | 'pendente' | 'recusado';
 
 export interface Order {
