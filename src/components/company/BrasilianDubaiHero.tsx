@@ -61,7 +61,7 @@ const BrasilianDubaiHero = () => {
                 </Button>
               </Link>
               <a href="#sobre">
-                <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 px-6 py-6 text-lg">
+                <Button size="lg" variant="outline" className="border-white hover:bg-white/10 px-6 py-6 text-lg text-zinc-950">
                   Conheça Nossa Fábrica
                 </Button>
               </a>
