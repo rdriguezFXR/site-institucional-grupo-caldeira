@@ -1,21 +1,21 @@
-
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
-
 interface CompanyCardProps {
   name: string;
   description: string;
   linkTo: string;
   delay: string;
 }
-
-const CompanyCard: React.FC<CompanyCardProps> = ({ name, description, linkTo, delay }) => {
-  return (
-    <div 
-      className="bg-caldeira-900 rounded-lg p-6 border border-gold-500/10 hover:border-gold-500/30 transition-all duration-300 flex flex-col h-full animate-fade-in"
-      style={{ animationDelay: delay }}
-    >
+const CompanyCard: React.FC<CompanyCardProps> = ({
+  name,
+  description,
+  linkTo,
+  delay
+}) => {
+  return <div className="bg-caldeira-900 rounded-lg p-6 border border-gold-500/10 hover:border-gold-500/30 transition-all duration-300 flex flex-col h-full animate-fade-in" style={{
+    animationDelay: delay
+  }}>
       <h3 className="text-xl font-semibold text-gold-500 mb-3">{name}</h3>
       <p className="text-gray-400 mb-4 flex-grow">{description}</p>
       <Link to={linkTo} className="mt-2">
@@ -23,43 +23,34 @@ const CompanyCard: React.FC<CompanyCardProps> = ({ name, description, linkTo, de
           Saiba mais <ArrowRight className="ml-2 h-4 w-4" />
         </Button>
       </Link>
-    </div>
-  );
+    </div>;
 };
-
 const Companies = () => {
-  const companies = [
-    {
-      name: "Brasilian Dubai",
-      description: "Especialista em terceirização de cosméticos capilares, dermocosméticos e perfumaria, oferecendo soluções completas desde a formulação até a embalagem final.",
-      linkTo: "/empresas/brasilian-dubai",
-      delay: "0.1s"
-    },
-    {
-      name: "Bicosmético",
-      description: "Foco em produtos naturais e orgânicos, desenvolvendo formulações inovadoras que combinam ciência e ingredientes naturais para cuidados eficazes.",
-      linkTo: "/empresas/bicosmetico",
-      delay: "0.2s"
-    },
-    {
-      name: "Agora Sou",
-      description: "Linha própria de produtos para cuidados pessoais, com fórmulas exclusivas que atendem às necessidades específicas de diferentes tipos de cabelo e pele.",
-      linkTo: "/empresas/agora-sou",
-      delay: "0.3s"
-    },
-    {
-      name: "Like",
-      description: "Especializada em perfumaria fina e fragrâncias exclusivas, criando aromas memoráveis que capturam a essência e personalidade de cada marca.",
-      linkTo: "/empresas/like",
-      delay: "0.4s"
-    }
-  ];
-
-  return (
-    <section className="bg-caldeira-950 py-16">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+  const companies = [{
+    name: "Brasilian Dubai",
+    description: "Especialista em terceirização de cosméticos capilares, dermocosméticos e perfumaria, oferecendo soluções completas desde a formulação até a embalagem final.",
+    linkTo: "/empresas/brasilian-dubai",
+    delay: "0.1s"
+  }, {
+    name: "Bicosmético",
+    description: "Foco em produtos naturais e orgânicos, desenvolvendo formulações inovadoras que combinam ciência e ingredientes naturais para cuidados eficazes.",
+    linkTo: "/empresas/bicosmetico",
+    delay: "0.2s"
+  }, {
+    name: "Agora Sou",
+    description: "Linha própria de produtos para cuidados pessoais, com fórmulas exclusivas que atendem às necessidades específicas de diferentes tipos de cabelo e pele.",
+    linkTo: "/empresas/agora-sou",
+    delay: "0.3s"
+  }, {
+    name: "Like",
+    description: "Especializada em perfumaria fina e fragrâncias exclusivas, criando aromas memoráveis que capturam a essência e personalidade de cada marca.",
+    linkTo: "/empresas/like",
+    delay: "0.4s"
+  }];
+  return <section className="bg-caldeira-950 py-16">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 bg-gray-50">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+          <h2 className="text-3xl font-bold mb-4 text-gray-950 md:text-5xl">
             Conheça as empresas do <span className="text-gold-500">Grupo Caldeira</span>
           </h2>
           <p className="text-gray-400 text-lg max-w-3xl mx-auto">
@@ -69,15 +60,7 @@ const Companies = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {companies.map((company, index) => (
-            <CompanyCard
-              key={index}
-              name={company.name}
-              description={company.description}
-              linkTo={company.linkTo}
-              delay={company.delay}
-            />
-          ))}
+          {companies.map((company, index) => <CompanyCard key={index} name={company.name} description={company.description} linkTo={company.linkTo} delay={company.delay} />)}
         </div>
 
         <div className="mt-12 text-center">
@@ -89,8 +72,6 @@ const Companies = () => {
           </Link>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default Companies;
