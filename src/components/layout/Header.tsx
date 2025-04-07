@@ -1,11 +1,19 @@
 
 import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Menu, X, ChevronDown, User, LogOut } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
+import { useAuth } from '@/contexts/AuthContext'; 
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const navItems = [
   { name: 'Início', path: '/' },
@@ -29,6 +37,8 @@ const Header = () => {
   const [openSubMenu, setOpenSubMenu] = useState<string | null>(null);
   const location = useLocation();
   const { toast } = useToast();
+  const navigate = useNavigate();
+  const { user, profile, signOut } = useAuth();
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -39,8 +49,7 @@ const Header = () => {
   };
 
   const handleLogin = () => {
-    // Will be implemented with authentication later
-    window.location.href = '/login';
+    navigate('/login');
   };
 
   return (
@@ -113,16 +122,43 @@ const Header = () => {
             ))}
           </nav>
 
-          {/* Theme Toggle & Login Button */}
+          {/* Theme Toggle & Login/User Button */}
           <div className="hidden md:flex items-center space-x-2">
             <ThemeToggle />
-            <Button 
-              variant="outline" 
-              className="border-gold-500 text-gold-500 hover:bg-gold-500 hover:text-background"
-              onClick={handleLogin}
-            >
-              Acessar
-            </Button>
+            
+            {user ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="outline" className="border-gold-500">
+                    <User className="h-4 w-4 mr-2 text-gold-500" />
+                    <span className="text-gold-500 max-w-[100px] truncate">
+                      {profile?.name || user.email}
+                    </span>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem onClick={() => navigate('/dashboard')}>
+                    Meu Dashboard
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => navigate('/dashboard/orcamentos')}>
+                    Meus Orçamentos
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={signOut} className="text-red-500">
+                    <LogOut className="h-4 w-4 mr-2" />
+                    Sair
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Button 
+                variant="outline" 
+                className="border-gold-500 text-gold-500 hover:bg-gold-500 hover:text-background"
+                onClick={handleLogin}
+              >
+                Acessar
+              </Button>
+            )}
           </div>
 
           {/* Mobile Menu Button */}
@@ -190,13 +226,49 @@ const Header = () => {
             </div>
           ))}
           <div className="pt-4 pb-3 border-t border-border">
-            <Button 
-              variant="outline" 
-              className="w-full border-gold-500 text-gold-500 hover:bg-gold-500 hover:text-background"
-              onClick={handleLogin}
-            >
-              Acessar
-            </Button>
+            {user ? (
+              <div className="space-y-2">
+                <p className="px-3 text-sm font-medium text-muted-foreground">
+                  Logado como: <span className="font-semibold text-gold-500">{profile?.name || user.email}</span>
+                </p>
+                <Link
+                  to="/dashboard"
+                  className="block px-3 py-2 rounded-md text-base font-medium text-muted-foreground hover:bg-accent/10"
+                  onClick={toggleMenu}
+                >
+                  Meu Dashboard
+                </Link>
+                <Link
+                  to="/dashboard/orcamentos"
+                  className="block px-3 py-2 rounded-md text-base font-medium text-muted-foreground hover:bg-accent/10"
+                  onClick={toggleMenu}
+                >
+                  Meus Orçamentos
+                </Link>
+                <Button 
+                  variant="outline" 
+                  className="w-full mt-2 border-red-500 text-red-500 hover:bg-red-500/10"
+                  onClick={() => {
+                    signOut();
+                    toggleMenu();
+                  }}
+                >
+                  <LogOut className="h-4 w-4 mr-2" />
+                  Sair
+                </Button>
+              </div>
+            ) : (
+              <Button 
+                variant="outline" 
+                className="w-full border-gold-500 text-gold-500 hover:bg-gold-500 hover:text-background"
+                onClick={() => {
+                  handleLogin();
+                  toggleMenu();
+                }}
+              >
+                Acessar
+              </Button>
+            )}
           </div>
         </div>
       </div>

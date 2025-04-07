@@ -13,18 +13,11 @@ import ProductImageSelector from './ProductImageSelector';
 import BottleSizeComparison from './BottleSizeComparison';
 import { productTypes, bottleTypes, bottleSizes, quantityRanges } from './ProductSelectionData';
 import { CostEstimatePreview } from './CostEstimatePreview';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/contexts/AuthContext';
+import { useNavigate } from 'react-router-dom';
 
 const formSchema = z.object({
-  nome: z.string().min(2, {
-    message: 'O nome precisa ter pelo menos 2 caracteres'
-  }),
-  email: z.string().email({
-    message: 'Email inválido'
-  }),
-  telefone: z.string().min(10, {
-    message: 'Telefone inválido'
-  }),
-  empresa: z.string().optional(),
   tipoProduto: z.string().min(1, {
     message: 'Selecione um tipo de produto'
   }),
@@ -52,16 +45,15 @@ type FormData = z.infer<typeof formSchema>;
 const TerceirizacaoForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showCostPreview, setShowCostPreview] = useState(false);
+  const [showLoginPrompt, setShowLoginPrompt] = useState(false);
   const [formData, setFormData] = useState<FormData | null>(null);
   const { toast } = useToast();
+  const navigate = useNavigate();
+  const { user } = useAuth();
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      nome: '',
-      email: '',
-      telefone: '',
-      empresa: '',
       tipoProduto: '',
       tipoFrasco: '',
       tamanhoFrasco: '',
@@ -74,17 +66,51 @@ const TerceirizacaoForm = () => {
   });
 
   const onSubmit = async (data: FormData) => {
+    // Check if user is logged in
+    if (!user) {
+      setFormData(data);
+      setShowLoginPrompt(true);
+      return;
+    }
+    
     setIsSubmitting(true);
 
-    setTimeout(() => {
-      console.log('Form data submitted:', data);
+    try {
+      // Save quote to Supabase
+      const { error } = await supabase
+        .from('quotes')
+        .insert([
+          { 
+            user_id: user.id,
+            product_type: data.tipoProduto,
+            bottle_type: data.tipoFrasco,
+            bottle_size: data.tamanhoFrasco,
+            quantity: data.quantidade,
+            description: data.descricao,
+            custom_label: data.rotuloPersonalizado,
+            fragrance: data.fragrancia || null
+          }
+        ]);
+      
+      if (error) throw error;
+
       toast({
         title: "Solicitação enviada!",
         description: "Recebemos seu pedido e entraremos em contato em breve."
       });
-      form.reset();
+      
+      // Redirect to the user's dashboard
+      navigate('/dashboard/orcamentos');
+    } catch (error: any) {
+      console.error('Error submitting quote:', error);
+      toast({
+        title: "Erro ao enviar solicitação",
+        description: error.message || "Ocorreu um erro ao enviar sua solicitação.",
+        variant: "destructive"
+      });
+    } finally {
       setIsSubmitting(false);
-    }, 1500);
+    }
   };
 
   const handleCostPreview = () => {
@@ -92,6 +118,13 @@ const TerceirizacaoForm = () => {
     
     form.trigger().then(isValid => {
       if (isValid) {
+        // Check if user is logged in
+        if (!user) {
+          setFormData(currentData);
+          setShowLoginPrompt(true);
+          return;
+        }
+        
         setFormData(currentData);
         setShowCostPreview(true);
       } else {
@@ -108,54 +141,6 @@ const TerceirizacaoForm = () => {
     <div className="p-6 rounded-lg border border-gold-500/20 bg-slate-50">
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-          <div className="space-y-4">
-            <h3 className="text-lg font-medium text-gold-500 border-b border-gold-500/20 pb-2">
-              Informações de Contato
-            </h3>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <FormField control={form.control} name="nome" render={({
-              field
-            }) => <FormItem>
-                    <FormLabel>Nome Completo</FormLabel>
-                    <FormControl>
-                      <Input placeholder="Seu nome" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>} />
-              
-              <FormField control={form.control} name="email" render={({
-              field
-            }) => <FormItem>
-                    <FormLabel>Email</FormLabel>
-                    <FormControl>
-                      <Input placeholder="seu-email@exemplo.com" type="email" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>} />
-              
-              <FormField control={form.control} name="telefone" render={({
-              field
-            }) => <FormItem>
-                    <FormLabel>Telefone</FormLabel>
-                    <FormControl>
-                      <Input placeholder="(00) 00000-0000" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>} />
-              
-              <FormField control={form.control} name="empresa" render={({
-              field
-            }) => <FormItem>
-                    <FormLabel>Empresa (opcional)</FormLabel>
-                    <FormControl>
-                      <Input placeholder="Nome da sua empresa" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>} />
-            </div>
-          </div>
-          
           <div className="space-y-6">
             <h3 className="text-lg font-medium text-gold-500 border-b border-gold-500/20 pb-2">
               Detalhes do Produto
@@ -262,7 +247,7 @@ const TerceirizacaoForm = () => {
               className="flex-1 bg-gold-500 text-black hover:bg-gold-600" 
               disabled={isSubmitting}
             >
-              {isSubmitting ? "Enviando..." : "Enviar solicitação direta para um revendedor"}
+              {isSubmitting ? "Enviando..." : "Solicitar orçamento"}
             </Button>
             
             <Button 
@@ -277,6 +262,7 @@ const TerceirizacaoForm = () => {
         </form>
       </Form>
 
+      {/* Cost Preview Dialog */}
       <Dialog open={showCostPreview} onOpenChange={setShowCostPreview}>
         <DialogContent className="max-w-4xl">
           <DialogHeader>
@@ -298,16 +284,57 @@ const TerceirizacaoForm = () => {
             </Button>
             <Button 
               className="bg-gold-500 text-black hover:bg-gold-600 sm:flex-1"
-              onClick={() => {
-                toast({
-                  title: "Orçamento solicitado!",
-                  description: "Sua solicitação de orçamento final foi enviada. Entraremos em contato em breve!"
-                });
+              onClick={async () => {
+                if (!user) {
+                  setShowCostPreview(false);
+                  setShowLoginPrompt(true);
+                  return;
+                }
+
                 setShowCostPreview(false);
-                form.reset();
+                if (formData) {
+                  await onSubmit(formData);
+                }
               }}
             >
               Solicitar orçamento final
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Login Prompt Dialog */}
+      <Dialog open={showLoginPrompt} onOpenChange={setShowLoginPrompt}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Login Necessário</DialogTitle>
+            <DialogDescription>
+              Para continuar com sua solicitação de orçamento, é necessário fazer login ou criar uma conta.
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="py-4">
+            <p className="mb-4">Ao criar uma conta você poderá:</p>
+            <ul className="list-disc pl-6 space-y-1">
+              <li>Acompanhar o status do seu orçamento</li>
+              <li>Ver histórico de pedidos</li>
+              <li>Solicitar novos orçamentos facilmente</li>
+              <li>Receber notificações sobre o andamento</li>
+            </ul>
+          </div>
+          
+          <DialogFooter className="flex flex-col sm:flex-row gap-2">
+            <Button variant="outline" onClick={() => setShowLoginPrompt(false)} className="sm:flex-1">
+              Cancelar
+            </Button>
+            <Button onClick={() => navigate('/login')} className="sm:flex-1">
+              Fazer Login
+            </Button>
+            <Button 
+              className="bg-gold-500 text-black hover:bg-gold-600 sm:flex-1"
+              onClick={() => navigate('/register')}
+            >
+              Criar Conta
             </Button>
           </DialogFooter>
         </DialogContent>

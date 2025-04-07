@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -15,6 +16,7 @@ import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '@/contexts/AuthContext';
 
 const loginSchema = z.object({
   email: z.string().email({ message: 'Email inválido' }),
@@ -46,6 +48,7 @@ const AuthForm = ({ mode = 'login', redirectTo = '/dashboard', isAdmin = false }
   const [activeTab, setActiveTab] = useState<'login' | 'register'>(mode);
   const { toast } = useToast();
   const navigate = useNavigate();
+  const { signIn, signUp } = useAuth();
 
   const loginForm = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
@@ -70,35 +73,9 @@ const AuthForm = ({ mode = 'login', redirectTo = '/dashboard', isAdmin = false }
     setIsSubmitting(true);
     
     try {
-      // Mock authentication API call
-      console.log('Login form data:', data);
-      
-      // Simulate API delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      // Aceitar qualquer credencial para login
-      if (isAdmin) {
-        localStorage.setItem('userRole', 'admin');
-        toast({
-          title: "Login bem-sucedido",
-          description: "Bem-vindo, administrador!",
-        });
-        navigate('/admin/dashboard');
-      } else {
-        localStorage.setItem('userRole', 'user');
-        toast({
-          title: "Login bem-sucedido",
-          description: "Bem-vindo de volta!",
-        });
-        navigate(redirectTo);
-      }
+      await signIn(data.email, data.password);
     } catch (error) {
-      console.error('Login error:', error);
-      toast({
-        title: "Erro no login",
-        description: "Ocorreu um erro ao processar seu login. Tente novamente.",
-        variant: "destructive",
-      });
+      console.error('Login error handled by Auth Context');
     } finally {
       setIsSubmitting(false);
     }
@@ -108,27 +85,9 @@ const AuthForm = ({ mode = 'login', redirectTo = '/dashboard', isAdmin = false }
     setIsSubmitting(true);
     
     try {
-      // Mock registration API call
-      console.log('Register form data:', data);
-      
-      // Simulate API delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      // Registro sempre bem-sucedido
-      localStorage.setItem('userRole', 'user');
-      toast({
-        title: "Registro bem-sucedido",
-        description: "Sua conta foi criada. Você será redirecionado para o dashboard.",
-      });
-      
-      navigate(redirectTo);
+      await signUp(data.email, data.password, data.name, data.phone);
     } catch (error) {
-      console.error('Registration error:', error);
-      toast({
-        title: "Erro no registro",
-        description: "Não foi possível criar sua conta. Tente novamente mais tarde.",
-        variant: "destructive",
-      });
+      console.error('Registration error handled by Auth Context');
     } finally {
       setIsSubmitting(false);
     }

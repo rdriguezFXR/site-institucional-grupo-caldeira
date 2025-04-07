@@ -9,7 +9,75 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
-      [_ in never]: never
+      profiles: {
+        Row: {
+          created_at: string
+          id: string
+          name: string | null
+          phone: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id: string
+          name?: string | null
+          phone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string | null
+          phone?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      quotes: {
+        Row: {
+          bottle_size: string
+          bottle_type: string
+          created_at: string
+          custom_label: boolean | null
+          description: string | null
+          fragrance: string | null
+          id: string
+          product_type: string
+          quantity: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          bottle_size: string
+          bottle_type: string
+          created_at?: string
+          custom_label?: boolean | null
+          description?: string | null
+          fragrance?: string | null
+          id?: string
+          product_type: string
+          quantity: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          bottle_size?: string
+          bottle_type?: string
+          created_at?: string
+          custom_label?: boolean | null
+          description?: string | null
+          fragrance?: string | null
+          id?: string
+          product_type?: string
+          quantity?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
