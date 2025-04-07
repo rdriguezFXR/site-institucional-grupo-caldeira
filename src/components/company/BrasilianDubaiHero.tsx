@@ -81,9 +81,7 @@ const BrasilianDubaiHero = () => {
         }} className="hidden lg:block">
             <div className="relative p-4 bg-white/10 backdrop-blur-sm rounded-lg shadow-2xl">
               <img alt="Fábrica da Brasilian Dubai" src="https://github.com/rdriguezFXR/AgoraSou---Assets/blob/main/Icon%20AgoraSou/Brazilian.png?raw=true" className="w-30 h-auto rounded shadow-lg" />
-              <div className="absolute -bottom-4 -right-4 bg-gold-500 text-black px-6 py-3 rounded-lg shadow-lg font-bold">
-                Certificação ANVISA
-              </div>
+              
             </div>
           </motion.div>
         </div>
