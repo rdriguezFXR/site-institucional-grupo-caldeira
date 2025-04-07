@@ -44,16 +44,16 @@ const LikeProducts: React.FC<LikeProductsProps> = ({ products }) => {
                   alt={product.name}
                   className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
                 />
-                <div className="absolute top-0 right-0 bg-purple-700 text-white px-3 py-1 text-sm font-bold rounded-bl-lg">
+                <div className="absolute top-0 right-0 bg-[#357D6C] text-white px-3 py-1 text-sm font-bold rounded-bl-lg">
                   LIKE
                 </div>
               </div>
               <div className="p-6">
-                <h3 className="text-xl font-bold mb-2 text-purple-900">{product.name}</h3>
+                <h3 className="text-xl font-bold mb-2 text-[#357D6C]">{product.name}</h3>
                 <p className="text-gray-600 mb-4 text-sm line-clamp-2">{product.description}</p>
                 <div className="flex items-center justify-between">
-                  <span className="text-purple-800 font-bold text-xl">R$ {product.price.toFixed(2)}</span>
-                  <Button className="bg-purple-700 hover:bg-purple-800" size="sm">
+                  <span className="text-[#357D6C] font-bold text-xl">R$ {product.price.toFixed(2)}</span>
+                  <Button className="bg-[#357D6C] hover:bg-[#2c6a5d]" size="sm">
                     Saiba Mais
                   </Button>
                 </div>
@@ -64,7 +64,7 @@ const LikeProducts: React.FC<LikeProductsProps> = ({ products }) => {
         
         <div className="text-center mt-12">
           <Link to="/terceirizacao">
-            <Button variant="outline" className="border-purple-700 text-purple-700 hover:bg-purple-50 px-6 py-2 text-lg">
+            <Button variant="outline" className="border-[#357D6C] text-[#357D6C] hover:bg-[#357D6C]/10 px-6 py-2 text-lg">
               Ver Catálogo Completo
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>

@@ -43,7 +43,7 @@ const LikeDirectors: React.FC<LikeDirectorsProps> = ({ directors }) => {
                 />
               </div>
               <div className="p-6">
-                <div className="bg-purple-100 rounded-full px-3 py-1 text-purple-800 text-sm font-medium inline-block mb-2">{director.position}</div>
+                <div className="bg-[#357D6C]/20 rounded-full px-3 py-1 text-[#357D6C] text-sm font-medium inline-block mb-2">{director.position}</div>
                 <h3 className="text-xl font-bold mb-2">{director.name}</h3>
                 <p className="text-gray-600 line-clamp-4">{director.description}</p>
               </div>

@@ -7,7 +7,7 @@ import { motion } from 'framer-motion';
 
 const LikeCTA = () => {
   return (
-    <section className="py-20 bg-gradient-to-r from-purple-700 to-purple-900 relative overflow-hidden">
+    <section className="py-20 bg-gradient-to-r from-[#2c6a5d] to-[#357D6C] relative overflow-hidden">
       {/* Decorative elements */}
       <div className="absolute top-0 left-0 w-64 h-64 bg-white opacity-5 rounded-full -translate-y-1/2 -translate-x-1/2"></div>
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-white opacity-5 rounded-full translate-y-1/2 translate-x-1/2"></div>
