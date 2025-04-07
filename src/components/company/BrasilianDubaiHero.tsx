@@ -80,7 +80,7 @@ const BrasilianDubaiHero = () => {
           delay: 0.2
         }} className="hidden lg:block">
             <div className="relative p-4 bg-white/10 backdrop-blur-sm rounded-lg shadow-2xl">
-              <img src="https://images.unsplash.com/photo-1581094358469-5f1a0d4d37cc?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2070&q=80" alt="Fábrica da Brasilian Dubai" className="w-full h-auto rounded shadow-lg" />
+              <img alt="Fábrica da Brasilian Dubai" src="https://github.com/rdriguezFXR/AgoraSou---Assets/blob/main/Icon%20AgoraSou/Brazilian.png?raw=true" className="w-30 h-auto rounded shadow-lg" />
               <div className="absolute -bottom-4 -right-4 bg-gold-500 text-black px-6 py-3 rounded-lg shadow-lg font-bold">
                 Certificação ANVISA
               </div>
