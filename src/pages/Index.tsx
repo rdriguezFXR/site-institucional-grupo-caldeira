@@ -9,6 +9,7 @@ import Process from '../components/home/Process';
 import CallToAction from '../components/home/CallToAction';
 import Chatbot from '../components/chatbot/Chatbot';
 import BackgroundAnimation from '../components/home/BackgroundAnimation';
+import WomensDayBanner from '../components/home/WomensDayBanner';
 
 const Index = () => {
   useEffect(() => {
@@ -22,6 +23,7 @@ const Index = () => {
       <BackgroundAnimation />
       <Header />
       <main className="flex-grow relative z-10">
+        <WomensDayBanner />
         <Hero />
         <Features />
         <Companies />
