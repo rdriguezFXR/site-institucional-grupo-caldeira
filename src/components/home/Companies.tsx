@@ -53,7 +53,7 @@ const Companies = () => {
           <h2 className="text-3xl font-bold mb-4 text-gray-950 md:text-5xl">
             Conheça as empresas do <span className="text-gold-500">Grupo Caldeira</span>
           </h2>
-          <p className="text-gray-400 text-lg max-w-3xl mx-auto">
+          <p className="text-lg max-w-3xl mx-auto text-slate-800">
             Nosso grupo é composto por quatro empresas especializadas, cada uma com seu foco
             específico para atender diferentes segmentos do mercado de cosméticos.
           </p>
