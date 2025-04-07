@@ -10,6 +10,8 @@ import CallToAction from '../components/home/CallToAction';
 import Chatbot from '../components/chatbot/Chatbot';
 import BackgroundAnimation from '../components/home/BackgroundAnimation';
 import WomensDayBanner from '../components/home/WomensDayBanner';
+import LogoShowcase from '../components/home/LogoShowcase';
+import CompanyImagesGallery from '../components/home/CompanyImagesGallery';
 
 const Index = () => {
   useEffect(() => {
@@ -25,7 +27,9 @@ const Index = () => {
       <main className="flex-grow relative z-10">
         <WomensDayBanner />
         <Hero />
+        <LogoShowcase />
         <Features />
+        <CompanyImagesGallery />
         <Companies />
         <Process />
         <CallToAction />
