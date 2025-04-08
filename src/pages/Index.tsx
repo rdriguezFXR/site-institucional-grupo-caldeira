@@ -12,6 +12,7 @@ import BackgroundAnimation from '../components/home/BackgroundAnimation';
 import WomensDayBanner from '../components/home/WomensDayBanner';
 import LogoShowcase from '../components/home/LogoShowcase';
 import CompanyImagesGallery from '../components/home/CompanyImagesGallery';
+import CompanyTimeline from '../components/home/CompanyTimeline';
 
 const Index = () => {
   useEffect(() => {
@@ -29,6 +30,7 @@ const Index = () => {
         <Hero />
         <LogoShowcase />
         <Features />
+        <CompanyTimeline />
         <CompanyImagesGallery />
         <Companies />
         <Process />
