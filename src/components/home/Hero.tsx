@@ -1,4 +1,3 @@
-
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
@@ -7,24 +6,21 @@ import { motion } from 'framer-motion';
 const Hero = () => {
   return (
     <div className="relative overflow-hidden text-black">
-      {/* Background Video with Improved Styling */}
+      {/* Background YouTube Video with Improved Styling */}
       <div className="absolute inset-0 w-full h-full">
-        <video 
-          autoPlay 
-          loop 
-          muted 
-          playsInline
-          className="object-cover w-full h-full"
-          poster="https://images.unsplash.com/photo-1556761175-4b46a572b786?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1074&q=80"
-        >
-          <source 
-            src="https://cdn.pixabay.com/vimeo/328240907/cosmetics-23190.mp4?width=1280&hash=fbc9d94429c9bf7f1fe7c4c6f9f331228b2a8cd5" 
-            type="video/mp4" 
-          />
-          Your browser does not support the video tag.
-        </video>
-        {/* Improved overlay gradient with more opacity contrast */}
-        <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/75 to-white/20"></div>
+        <div className="relative w-full h-full">
+          <iframe 
+            className="absolute top-0 left-0 w-full h-full object-cover pointer-events-none"
+            src="https://www.youtube.com/embed/iurcBdeS5zI?autoplay=1&mute=1&loop=1&playlist=iurcBdeS5zI&controls=0&showinfo=0&rel=0&modestbranding=1"
+            title="Grupo Caldeira Video Background"
+            frameBorder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            loading="lazy"
+          ></iframe>
+          {/* Improved overlay gradient with more opacity contrast */}
+          <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/75 to-white/20"></div>
+        </div>
       </div>
       
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32 relative z-10">
