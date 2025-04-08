@@ -23,6 +23,6 @@ export const navItems: NavItem[] = [
     ]
   },
   { name: 'Terceirização', path: '/terceirizacao' },
-  { name: 'Revendedores', path: '/revendedores' },
+  { name: 'Vendedores', path: '/revendedores' },
   { name: 'Contato', path: '/contato' }
 ];

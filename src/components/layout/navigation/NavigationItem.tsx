@@ -53,6 +53,7 @@ const NavigationItem = ({
             }
           )}
           onClick={onClickLink}
+          aria-current={location.pathname === path ? "page" : undefined}
         >
           {name}
         </Link>
