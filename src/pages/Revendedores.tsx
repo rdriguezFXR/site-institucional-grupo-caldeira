@@ -62,18 +62,17 @@ const Revendedores = () => {
   }, []);
 
   return (
-    <div className="flex flex-col min-h-screen bg-black">
+    <div className="flex flex-col min-h-screen bg-white">
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}
-        <section className="relative py-20 bg-caldeira-950">
-          <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent to-black opacity-80"></div>
+        <section className="relative py-20 bg-gradient-to-r from-gray-100 via-gray-50 to-gray-100">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
             <div className="max-w-3xl mx-auto text-center">
-              <h1 className="text-4xl font-bold text-white mb-4">
+              <h1 className="text-4xl font-bold text-gray-900 mb-4">
                 Nossa Equipe de <span className="text-gold-500">Vendedores</span>
               </h1>
-              <p className="text-xl text-gray-300 mb-8">
+              <p className="text-xl text-gray-700 mb-8">
                 Conheça os profissionais que representam o Grupo Caldeira e 
                 descubra como fazer parte da nossa equipe de sucesso.
               </p>
@@ -96,13 +95,13 @@ const Revendedores = () => {
         </section>
 
         {/* Team Section */}
-        <section id="team" className="py-16 bg-black">
+        <section id="team" className="py-16 bg-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-white mb-4">
+              <h2 className="text-3xl font-bold text-gray-900 mb-4">
                 <span className="text-gold-500">Vendedores</span> Destaque
               </h2>
-              <p className="text-gray-400 max-w-3xl mx-auto">
+              <p className="text-gray-600 max-w-3xl mx-auto">
                 Nossa equipe de vendedores é formada por profissionais apaixonados, 
                 dedicados a fornecer o melhor atendimento e conhecimento sobre nossos produtos.
               </p>
@@ -110,19 +109,19 @@ const Revendedores = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
               {salesTeam.map((member) => (
-                <div key={member.id} className="bg-caldeira-900 rounded-lg p-6 border border-gold-500/10 hover:border-gold-500/30 transition-all duration-300 flex flex-col items-center">
+                <div key={member.id} className="bg-white rounded-lg p-6 border border-gold-500/30 shadow-md hover:shadow-lg transition-all duration-300 flex flex-col items-center">
                   <Avatar className="w-24 h-24 border-2 border-gold-500 mb-4">
                     <AvatarImage src={member.photo} alt={member.name} />
                     <AvatarFallback className="bg-gold-500/20 text-gold-500">{member.name.charAt(0)}</AvatarFallback>
                   </Avatar>
-                  <h3 className="text-xl font-semibold text-white mb-1 text-center">{member.name}</h3>
+                  <h3 className="text-xl font-semibold text-gray-900 mb-1 text-center">{member.name}</h3>
                   <p className="text-gold-500 mb-1 text-center">{member.role}</p>
-                  <p className="text-gray-400 mb-3 text-center">{member.region}</p>
-                  <div className="bg-caldeira-800/50 rounded-md px-3 py-1 mb-3 inline-flex items-center">
+                  <p className="text-gray-600 mb-3 text-center">{member.region}</p>
+                  <div className="bg-gold-100 rounded-md px-3 py-1 mb-3 inline-flex items-center">
                     <Medal className="h-4 w-4 text-gold-500 mr-2" />
-                    <span className="text-sm text-gray-300">{member.achievements}</span>
+                    <span className="text-sm text-gray-700">{member.achievements}</span>
                   </div>
-                  <p className="text-gray-400 text-center text-sm">{member.description}</p>
+                  <p className="text-gray-600 text-center text-sm">{member.description}</p>
                 </div>
               ))}
             </div>
@@ -130,75 +129,75 @@ const Revendedores = () => {
         </section>
 
         {/* Why Join Section */}
-        <section className="py-16 bg-caldeira-950">
+        <section className="py-16 bg-gray-50">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-white mb-4">
+              <h2 className="text-3xl font-bold text-gray-900 mb-4">
                 Por Que <span className="text-gold-500">Ser Vendedor</span>
               </h2>
-              <p className="text-gray-400 max-w-3xl mx-auto">
+              <p className="text-gray-600 max-w-3xl mx-auto">
                 Oferecemos excelentes oportunidades para profissionais ambiciosos que desejam 
                 crescer em um mercado dinâmico e em constante expansão.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-              <div className="bg-caldeira-900 rounded-lg p-6 border border-gold-500/10">
-                <div className="w-12 h-12 rounded-full bg-gold-500/10 flex items-center justify-center mb-4">
+              <div className="bg-white rounded-lg p-6 border border-gold-500/30 shadow-md">
+                <div className="w-12 h-12 rounded-full bg-gold-500/20 flex items-center justify-center mb-4">
                   <TrendingUp className="h-6 w-6 text-gold-500" />
                 </div>
-                <h3 className="text-xl font-semibold text-white mb-3">Crescimento Profissional</h3>
-                <p className="text-gray-400 mb-4">
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">Crescimento Profissional</h3>
+                <p className="text-gray-600 mb-4">
                   Programa de carreira estruturado com oportunidades de crescimento e desenvolvimento contínuo.
                 </p>
                 <ul className="space-y-2">
                   <li className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-gold-500 mr-2 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-300">Treinamentos especializados</span>
+                    <span className="text-gray-700">Treinamentos especializados</span>
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-gold-500 mr-2 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-300">Plano de carreira definido</span>
+                    <span className="text-gray-700">Plano de carreira definido</span>
                   </li>
                 </ul>
               </div>
 
-              <div className="bg-caldeira-900 rounded-lg p-6 border border-gold-500/10">
-                <div className="w-12 h-12 rounded-full bg-gold-500/10 flex items-center justify-center mb-4">
+              <div className="bg-white rounded-lg p-6 border border-gold-500/30 shadow-md">
+                <div className="w-12 h-12 rounded-full bg-gold-500/20 flex items-center justify-center mb-4">
                   <Medal className="h-6 w-6 text-gold-500" />
                 </div>
-                <h3 className="text-xl font-semibold text-white mb-3">Remuneração Competitiva</h3>
-                <p className="text-gray-400 mb-4">
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">Remuneração Competitiva</h3>
+                <p className="text-gray-600 mb-4">
                   Sistema de remuneração baseado em resultados com premiações e comissões atrativas.
                 </p>
                 <ul className="space-y-2">
                   <li className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-gold-500 mr-2 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-300">Comissões crescentes</span>
+                    <span className="text-gray-700">Comissões crescentes</span>
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-gold-500 mr-2 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-300">Bônus por desempenho</span>
+                    <span className="text-gray-700">Bônus por desempenho</span>
                   </li>
                 </ul>
               </div>
 
-              <div className="bg-caldeira-900 rounded-lg p-6 border border-gold-500/10">
-                <div className="w-12 h-12 rounded-full bg-gold-500/10 flex items-center justify-center mb-4">
+              <div className="bg-white rounded-lg p-6 border border-gold-500/30 shadow-md">
+                <div className="w-12 h-12 rounded-full bg-gold-500/20 flex items-center justify-center mb-4">
                   <Users className="h-6 w-6 text-gold-500" />
                 </div>
-                <h3 className="text-xl font-semibold text-white mb-3">Ambiente Colaborativo</h3>
-                <p className="text-gray-400 mb-4">
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">Ambiente Colaborativo</h3>
+                <p className="text-gray-600 mb-4">
                   Faça parte de uma equipe dinâmica e colaborativa que compartilha conhecimento e estratégias.
                 </p>
                 <ul className="space-y-2">
                   <li className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-gold-500 mr-2 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-300">Eventos e workshops</span>
+                    <span className="text-gray-700">Eventos e workshops</span>
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-gold-500 mr-2 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-300">Cultura de cooperação</span>
+                    <span className="text-gray-700">Cultura de cooperação</span>
                   </li>
                 </ul>
               </div>
@@ -207,13 +206,13 @@ const Revendedores = () => {
         </section>
 
         {/* How to Join Section */}
-        <section id="join" className="py-16 bg-black">
+        <section id="join" className="py-16 bg-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-white mb-4">
+              <h2 className="text-3xl font-bold text-gray-900 mb-4">
                 Como se <span className="text-gold-500">Juntar a Nós</span>
               </h2>
-              <p className="text-gray-400 max-w-3xl mx-auto">
+              <p className="text-gray-600 max-w-3xl mx-auto">
                 O processo para se tornar um vendedor do Grupo Caldeira é simples e transparente. 
                 Siga os passos abaixo e inicie sua jornada de sucesso conosco.
               </p>
@@ -223,17 +222,17 @@ const Revendedores = () => {
               <div className="relative pl-10 pb-10">
                 <div className="absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-gold-500 to-gold-500/30"></div>
                 
-                <div className="absolute left-0 top-0 bg-black z-10">
+                <div className="absolute left-0 top-0 bg-white z-10">
                   <div className="w-8 h-8 rounded-full bg-gold-500 flex items-center justify-center">
-                    <span className="text-black font-bold">1</span>
+                    <span className="text-white font-bold">1</span>
                   </div>
                 </div>
                 
-                <div className="bg-caldeira-900 rounded-lg p-6 border border-gold-500/10">
-                  <h3 className="text-xl font-semibold text-white mb-2">
+                <div className="bg-white rounded-lg p-6 border border-gold-500/30 shadow-md">
+                  <h3 className="text-xl font-semibold text-gray-900 mb-2">
                     Envie seu Currículo
                   </h3>
-                  <p className="text-gray-400">
+                  <p className="text-gray-600">
                     Envie seu currículo atualizado através do formulário de candidatura. 
                     Inclua suas experiências anteriores em vendas e quais regiões você poderia atender.
                   </p>
@@ -243,17 +242,17 @@ const Revendedores = () => {
               <div className="relative pl-10 pb-10">
                 <div className="absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-gold-500 to-gold-500/30"></div>
                 
-                <div className="absolute left-0 top-0 bg-black z-10">
+                <div className="absolute left-0 top-0 bg-white z-10">
                   <div className="w-8 h-8 rounded-full bg-gold-500 flex items-center justify-center">
-                    <span className="text-black font-bold">2</span>
+                    <span className="text-white font-bold">2</span>
                   </div>
                 </div>
                 
-                <div className="bg-caldeira-900 rounded-lg p-6 border border-gold-500/10">
-                  <h3 className="text-xl font-semibold text-white mb-2">
+                <div className="bg-white rounded-lg p-6 border border-gold-500/30 shadow-md">
+                  <h3 className="text-xl font-semibold text-gray-900 mb-2">
                     Entrevista e Avaliação
                   </h3>
-                  <p className="text-gray-400">
+                  <p className="text-gray-600">
                     Após análise do currículo, candidatos selecionados serão convidados para uma entrevista 
                     com nossa equipe de recrutamento e gestores comerciais.
                   </p>
@@ -263,17 +262,17 @@ const Revendedores = () => {
               <div className="relative pl-10 pb-10">
                 <div className="absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-gold-500 to-gold-500/30"></div>
                 
-                <div className="absolute left-0 top-0 bg-black z-10">
+                <div className="absolute left-0 top-0 bg-white z-10">
                   <div className="w-8 h-8 rounded-full bg-gold-500 flex items-center justify-center">
-                    <span className="text-black font-bold">3</span>
+                    <span className="text-white font-bold">3</span>
                   </div>
                 </div>
                 
-                <div className="bg-caldeira-900 rounded-lg p-6 border border-gold-500/10">
-                  <h3 className="text-xl font-semibold text-white mb-2">
+                <div className="bg-white rounded-lg p-6 border border-gold-500/30 shadow-md">
+                  <h3 className="text-xl font-semibold text-gray-900 mb-2">
                     Treinamento Inicial
                   </h3>
-                  <p className="text-gray-400">
+                  <p className="text-gray-600">
                     Os candidatos aprovados passarão por um programa de treinamento abrangente sobre 
                     nossos produtos, técnicas de vendas e processos internos.
                   </p>
@@ -281,17 +280,17 @@ const Revendedores = () => {
               </div>
 
               <div className="relative pl-10">
-                <div className="absolute left-0 top-0 bg-black z-10">
+                <div className="absolute left-0 top-0 bg-white z-10">
                   <div className="w-8 h-8 rounded-full bg-gold-500 flex items-center justify-center">
-                    <span className="text-black font-bold">4</span>
+                    <span className="text-white font-bold">4</span>
                   </div>
                 </div>
                 
-                <div className="bg-caldeira-900 rounded-lg p-6 border border-gold-500/10">
-                  <h3 className="text-xl font-semibold text-white mb-2">
+                <div className="bg-white rounded-lg p-6 border border-gold-500/30 shadow-md">
+                  <h3 className="text-xl font-semibold text-gray-900 mb-2">
                     Início das Atividades
                   </h3>
-                  <p className="text-gray-400">
+                  <p className="text-gray-600">
                     Após concluir o treinamento com sucesso, você receberá seu território de vendas, 
                     catálogo de produtos e todo o suporte necessário para iniciar sua jornada.
                   </p>
@@ -302,21 +301,21 @@ const Revendedores = () => {
         </section>
 
         {/* Testimonials Section */}
-        <section className="py-16 bg-caldeira-950">
+        <section className="py-16 bg-gray-50">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-white mb-4">
+              <h2 className="text-3xl font-bold text-gray-900 mb-4">
                 O Que Nossos <span className="text-gold-500">Vendedores Dizem</span>
               </h2>
-              <p className="text-gray-400 max-w-3xl mx-auto">
+              <p className="text-gray-600 max-w-3xl mx-auto">
                 Conheça as experiências de quem faz parte da nossa equipe de vendas.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
-              <div className="bg-caldeira-900 rounded-lg p-8 border border-gold-500/10 relative">
+              <div className="bg-white rounded-lg p-8 border border-gold-500/30 shadow-md relative">
                 <div className="text-gold-500 text-5xl font-serif absolute top-4 left-4 opacity-30">"</div>
-                <p className="text-gray-300 mb-6 relative z-10">
+                <p className="text-gray-600 mb-6 relative z-10">
                   "Trabalhar como vendedor no Grupo Caldeira transformou minha carreira. O treinamento e 
                   suporte que recebo me permitiram superar minhas metas consistentemente e crescer profissionalmente."
                 </p>
@@ -326,15 +325,15 @@ const Revendedores = () => {
                     <AvatarFallback className="bg-gold-500/20 text-gold-500">JP</AvatarFallback>
                   </Avatar>
                   <div>
-                    <p className="font-medium text-white">João Paulo</p>
-                    <p className="text-sm text-gray-400">Vendedor desde 2020</p>
+                    <p className="font-medium text-gray-900">João Paulo</p>
+                    <p className="text-sm text-gray-500">Vendedor desde 2020</p>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-caldeira-900 rounded-lg p-8 border border-gold-500/10 relative">
+              <div className="bg-white rounded-lg p-8 border border-gold-500/30 shadow-md relative">
                 <div className="text-gold-500 text-5xl font-serif absolute top-4 left-4 opacity-30">"</div>
-                <p className="text-gray-300 mb-6 relative z-10">
+                <p className="text-gray-600 mb-6 relative z-10">
                   "A possibilidade de crescimento aqui é real. Comecei como vendedora júnior e em 
                   apenas dois anos fui promovida para coordenadora de equipe. O sistema de comissões 
                   e bonificações é extremamente motivador."
@@ -345,15 +344,15 @@ const Revendedores = () => {
                     <AvatarFallback className="bg-gold-500/20 text-gold-500">LC</AvatarFallback>
                   </Avatar>
                   <div>
-                    <p className="font-medium text-white">Luísa Carvalho</p>
-                    <p className="text-sm text-gray-400">Coordenadora de Vendas</p>
+                    <p className="font-medium text-gray-900">Luísa Carvalho</p>
+                    <p className="text-sm text-gray-500">Coordenadora de Vendas</p>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-caldeira-900 rounded-lg p-8 border border-gold-500/10 relative">
+              <div className="bg-white rounded-lg p-8 border border-gold-500/30 shadow-md relative">
                 <div className="text-gold-500 text-5xl font-serif absolute top-4 left-4 opacity-30">"</div>
-                <p className="text-gray-300 mb-6 relative z-10">
+                <p className="text-gray-600 mb-6 relative z-10">
                   "O que mais me impressiona é a qualidade dos produtos que representamos. Isso torna 
                   meu trabalho muito mais fácil, pois tenho confiança total no que estou vendendo. 
                   A equipe é incrível e sempre pronta para ajudar."
@@ -364,8 +363,8 @@ const Revendedores = () => {
                     <AvatarFallback className="bg-gold-500/20 text-gold-500">MF</AvatarFallback>
                   </Avatar>
                   <div>
-                    <p className="font-medium text-white">Marcos Ferreira</p>
-                    <p className="text-sm text-gray-400">Representante Regional</p>
+                    <p className="font-medium text-gray-900">Marcos Ferreira</p>
+                    <p className="text-sm text-gray-500">Representante Regional</p>
                   </div>
                 </div>
               </div>
@@ -374,13 +373,13 @@ const Revendedores = () => {
         </section>
 
         {/* CTA Section */}
-        <section className="py-16 bg-black">
+        <section className="py-16 bg-white">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="bg-caldeira-900 rounded-lg p-10 border border-gold-500/20 text-center">
-              <h2 className="text-3xl font-bold text-white mb-6">
+            <div className="bg-gold-50 rounded-lg p-10 border border-gold-500/20 text-center shadow-md">
+              <h2 className="text-3xl font-bold text-gray-900 mb-6">
                 Pronto para <span className="text-gold-500">dar o próximo passo?</span>
               </h2>
-              <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+              <p className="text-xl text-gray-700 mb-8 max-w-2xl mx-auto">
                 Junte-se à nossa equipe de vendedores de sucesso e descubra uma carreira repleta 
                 de oportunidades e reconhecimento.
               </p>
@@ -390,7 +389,7 @@ const Revendedores = () => {
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </Link>
-              <p className="text-gray-400 mt-4">
+              <p className="text-gray-600 mt-4">
                 Já é vendedor? <Link to="/login" className="text-gold-500 hover:underline">Faça login aqui</Link>
               </p>
             </div>
