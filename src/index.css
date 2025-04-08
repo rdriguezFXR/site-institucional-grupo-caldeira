@@ -46,22 +46,22 @@
   }
 
   .dark {
-    --background: 0 0% 0%;
+    --background: 0 0% 15%; /* Lightened from 0% to 15% */
     --foreground: 0 0% 98%;
 
-    --card: 0 0% 3%;
+    --card: 0 0% 20%; /* Lightened from 3% to 20% */
     --card-foreground: 0 0% 98%;
 
-    --popover: 0 0% 3%;
+    --popover: 0 0% 20%; /* Lightened from 3% to 20% */
     --popover-foreground: 0 0% 98%;
 
     --primary: 0 0% 98%;
     --primary-foreground: 0 0% 9%;
 
-    --secondary: 0 0% 9%;
+    --secondary: 0 0% 25%; /* Lightened from 9% to 25% */
     --secondary-foreground: 0 0% 98%;
 
-    --muted: 0 0% 9%;
+    --muted: 0 0% 25%; /* Lightened from 9% to 25% */
     --muted-foreground: 0 0% 63.9%;
 
     --accent: 48 66% 50%; /* Gold accent */
@@ -70,19 +70,19 @@
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 20%;
-    --input: 0 0% 9%;
+    --border: 0 0% 30%; /* Lightened from 20% to 30% */
+    --input: 0 0% 25%; /* Lightened from 9% to 25% */
     --ring: 0 0% 63.9%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 5%;
+    --sidebar-background: 0 0% 20%; /* Lightened from 5% to 20% */
     --sidebar-foreground: 0 0% 95%;
     --sidebar-primary: 48 66% 50%;
     --sidebar-primary-foreground: 0 0% 0%;
-    --sidebar-accent: 0 0% 10%;
+    --sidebar-accent: 0 0% 25%; /* Lightened from 10% to 25% */
     --sidebar-accent-foreground: 0 0% 95%;
-    --sidebar-border: 0 0% 15%;
+    --sidebar-border: 0 0% 25%; /* Lightened from 15% to 25% */
     --sidebar-ring: 48 66% 50%;
   }
 }
@@ -102,7 +102,7 @@
     @apply border-gold-500;
   }
   .caldeira-gradient {
-    @apply bg-gradient-to-r from-caldeira-900 via-caldeira-800 to-caldeira-900;
+    @apply bg-gradient-to-r from-caldeira-800 via-caldeira-700 to-caldeira-800; /* Lightened gradient */
   }
   .gold-accent {
     @apply bg-gold-500;
