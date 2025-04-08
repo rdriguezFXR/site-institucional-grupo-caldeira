@@ -6,7 +6,7 @@ const Hero = () => {
   return <div className="relative overflow-hidden text-black">
       {/* Background Video */}
       <div className="absolute inset-0 w-full h-full">
-        <video autoPlay loop muted className="object-cover w-full h-full opacity-20" poster="https://images.unsplash.com/photo-1556761175-4b46a572b786?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1074&q=80">
+        <video autoPlay loop muted poster="https://images.unsplash.com/photo-1556761175-4b46a572b786?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1074&q=80" className="object-cover w-full h-full opacity-20 mx-0 my-0 py-[75px]">
           <source src="https://cdn.pixabay.com/vimeo/328240907/cosmetics-23190.mp4?width=1280&hash=fbc9d94429c9bf7f1fe7c4c6f9f331228b2a8cd5" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
