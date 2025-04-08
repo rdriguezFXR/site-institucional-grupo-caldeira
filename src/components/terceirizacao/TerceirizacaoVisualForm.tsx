@@ -11,17 +11,34 @@ import FragranceSelector from './form-fields/FragranceSelector';
 import DescriptionField from './form-fields/DescriptionField';
 import CustomLabelCheckbox from './form-fields/CustomLabelCheckbox';
 import LoginRequiredDialog from './LoginRequiredDialog';
+import QuotePreviewDialog from './QuotePreviewDialog';
+import PersonalInfoFields from './form-fields/PersonalInfoFields';
 
 const TerceirizacaoVisualForm = () => {
-  const { form, isSubmitting, showLoginDialog, setShowLoginDialog, handleSubmitQuote } = useQuoteForm();
+  const { 
+    form, 
+    isSubmitting, 
+    showLoginDialog, 
+    setShowLoginDialog, 
+    showPreviewDialog,
+    setShowPreviewDialog,
+    handleReviewQuote,
+    handleSubmitQuote
+  } = useQuoteForm();
 
   return (
     <>
       <Card className="bg-white dark:bg-white/10 backdrop-blur-sm border border-gray-200 dark:border-gold-500/30 shadow-lg">
         <CardContent className="p-6">
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(handleSubmitQuote)} className="space-y-8">
+            <form onSubmit={form.handleSubmit(handleReviewQuote)} className="space-y-8">
               <div className="space-y-6">
+                <h3 className="text-lg font-medium text-caldeira-800 dark:text-white">Suas Informações</h3>
+                <PersonalInfoFields form={form} />
+                
+                <div className="border-t border-gray-200 dark:border-gray-700 my-6"></div>
+                
+                <h3 className="text-lg font-medium text-caldeira-800 dark:text-white">Informações do Produto</h3>
                 <ProductTypeSelector form={form} />
                 <BottleTypeSelector form={form} />
                 <BottleSizeSelector form={form} />
@@ -36,7 +53,7 @@ const TerceirizacaoVisualForm = () => {
                 className="w-full bg-gold-500 text-black hover:bg-gold-600 font-semibold text-lg py-6" 
                 disabled={isSubmitting}
               >
-                {isSubmitting ? "Enviando..." : "Solicitar Orçamento"}
+                {isSubmitting ? "Enviando..." : "Ver Prévia e Solicitar Orçamento"}
               </Button>
             </form>
           </Form>
@@ -46,6 +63,14 @@ const TerceirizacaoVisualForm = () => {
       <LoginRequiredDialog 
         open={showLoginDialog} 
         onOpenChange={setShowLoginDialog} 
+      />
+      
+      <QuotePreviewDialog
+        open={showPreviewDialog}
+        onOpenChange={setShowPreviewDialog}
+        formData={form.getValues()}
+        onSubmit={handleSubmitQuote}
+        isSubmitting={isSubmitting}
       />
     </>
   );
