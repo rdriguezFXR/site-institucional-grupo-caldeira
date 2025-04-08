@@ -4,7 +4,7 @@ import { CheckCircle } from 'lucide-react';
 
 const InformationSection = () => {
   return (
-    <section className="py-20 bg-black">
+    <section className="py-20 bg-caldeira-100 dark:bg-caldeira-800">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
           initial={{ opacity: 0 }}
@@ -14,15 +14,15 @@ const InformationSection = () => {
           className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
         >
           <div>
-            <h2 className="text-3xl font-bold text-white mb-6">
+            <h2 className="text-3xl font-bold text-caldeira-900 dark:text-white mb-6">
               O que é <span className="text-gold-500">Terceirização de Cosméticos?</span>
             </h2>
-            <p className="text-lg text-gray-300 mb-6">
+            <p className="text-lg text-caldeira-800 dark:text-gray-300 mb-6">
               A terceirização de cosméticos permite que sua marca lance produtos no mercado 
               sem a necessidade de investimento em infraestrutura industrial, equipe técnica 
               especializada ou processos regulatórios complexos.
             </p>
-            <p className="text-lg text-gray-300">
+            <p className="text-lg text-caldeira-800 dark:text-gray-300">
               Trabalhamos como extensão do seu negócio, desenvolvendo produtos que atendam às 
               suas especificações, mantendo total confidencialidade e exclusividade de fórmulas.
             </p>
@@ -31,24 +31,24 @@ const InformationSection = () => {
                 <div className="mt-1 bg-gold-500/10 rounded-full p-1">
                   <CheckCircle className="h-5 w-5 text-gold-500" />
                 </div>
-                <p className="text-gray-300">
-                  <span className="font-medium text-white">Formulações exclusivas</span> desenvolvidas para sua marca
+                <p className="text-caldeira-800 dark:text-gray-300">
+                  <span className="font-medium text-caldeira-900 dark:text-white">Formulações exclusivas</span> desenvolvidas para sua marca
                 </p>
               </div>
               <div className="flex items-start gap-3">
                 <div className="mt-1 bg-gold-500/10 rounded-full p-1">
                   <CheckCircle className="h-5 w-5 text-gold-500" />
                 </div>
-                <p className="text-gray-300">
-                  <span className="font-medium text-white">Suporte regulatório</span> para registro na ANVISA
+                <p className="text-caldeira-800 dark:text-gray-300">
+                  <span className="font-medium text-caldeira-900 dark:text-white">Suporte regulatório</span> para registro na ANVISA
                 </p>
               </div>
               <div className="flex items-start gap-3">
                 <div className="mt-1 bg-gold-500/10 rounded-full p-1">
                   <CheckCircle className="h-5 w-5 text-gold-500" />
                 </div>
-                <p className="text-gray-300">
-                  <span className="font-medium text-white">Flexibilidade de produção</span> com pedidos a partir de 100 unidades
+                <p className="text-caldeira-800 dark:text-gray-300">
+                  <span className="font-medium text-caldeira-900 dark:text-white">Flexibilidade de produção</span> com pedidos a partir de 100 unidades
                 </p>
               </div>
             </div>

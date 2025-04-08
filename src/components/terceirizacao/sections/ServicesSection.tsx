@@ -34,7 +34,7 @@ const ServicesSection = () => {
   ];
 
   return (
-    <section className="py-16 bg-caldeira-950 relative overflow-hidden">
+    <section className="py-16 bg-caldeira-200 dark:bg-caldeira-800 relative overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent opacity-30"></div>
       <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent opacity-30"></div>
       
@@ -46,10 +46,10 @@ const ServicesSection = () => {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl font-bold text-white mb-4">
+          <h2 className="text-3xl font-bold text-caldeira-900 dark:text-white mb-4">
             Nossos <span className="text-gold-500">Serviços</span>
           </h2>
-          <p className="text-gray-400 max-w-3xl mx-auto">
+          <p className="text-caldeira-700 dark:text-gray-400 max-w-3xl mx-auto">
             A Brasilian Dubai oferece serviços completos de terceirização para a indústria 
             de cosméticos, atendendo a diversas necessidades.
           </p>

@@ -38,7 +38,7 @@ const ProcessSection = () => {
   ];
 
   return (
-    <section id="processo" className="py-24 bg-black relative">
+    <section id="processo" className="py-24 bg-caldeira-50 dark:bg-caldeira-800 relative">
       <div className="absolute top-0 left-1/2 w-px h-full bg-gold-500/20"></div>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -51,10 +51,10 @@ const ProcessSection = () => {
           <span className="bg-gold-500/10 text-gold-500 text-sm font-medium px-4 py-1 rounded-full inline-block mb-4">
             PASSO A PASSO
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-caldeira-900 dark:text-white mb-4">
             Como funciona o processo de <span className="text-gold-500">terceirização</span>
           </h2>
-          <p className="text-lg text-gray-300 max-w-3xl mx-auto">
+          <p className="text-lg text-caldeira-700 dark:text-gray-300 max-w-3xl mx-auto">
             Nosso processo é estruturado para garantir qualidade e eficiência, 
             desde o briefing inicial até a entrega do produto final.
           </p>
@@ -73,11 +73,11 @@ const ProcessSection = () => {
         </div>
 
         <div className="mt-16 text-center">
-          <div className="inline-block bg-caldeira-900 border border-gold-500/20 p-4 rounded-lg">
+          <div className="inline-block bg-caldeira-200 dark:bg-caldeira-900 border border-gold-500/20 p-4 rounded-lg">
             <div className="flex items-start gap-3">
               <Info className="h-5 w-5 text-gold-500 mt-1 flex-shrink-0" />
-              <p className="text-gray-300 text-left">
-                Todo o processo pode levar de <span className="text-white font-medium">45 a 90 dias</span>, dependendo da complexidade do produto 
+              <p className="text-caldeira-700 dark:text-gray-300 text-left">
+                Todo o processo pode levar de <span className="text-caldeira-900 dark:text-white font-medium">45 a 90 dias</span>, dependendo da complexidade do produto 
                 e dos requisitos regulatórios específicos.
               </p>
             </div>

@@ -31,7 +31,7 @@ const WhyChooseUsSection = () => {
   ];
 
   return (
-    <section className="py-20 bg-caldeira-950">
+    <section className="py-20 bg-caldeira-100 dark:bg-caldeira-800">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -40,10 +40,10 @@ const WhyChooseUsSection = () => {
           viewport={{ once: true }}
           className="max-w-3xl mx-auto text-center mb-16"
         >
-          <h2 className="text-3xl font-bold text-white mb-4">
+          <h2 className="text-3xl font-bold text-caldeira-900 dark:text-white mb-4">
             Por que <span className="text-gold-500">escolher</span> a Brasilian Dubai?
           </h2>
-          <p className="text-gray-400">
+          <p className="text-caldeira-700 dark:text-gray-400">
             Entendemos que o sucesso da sua marca depende da qualidade dos produtos. 
             Oferecemos soluções completas e personalizadas.
           </p>

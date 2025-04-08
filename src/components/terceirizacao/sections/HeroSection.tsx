@@ -4,9 +4,9 @@ import { ArrowRight, ChevronRight } from 'lucide-react';
 
 const HeroSection = () => {
   return (
-    <section className="relative py-28 bg-caldeira-950 overflow-hidden">
-      <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1556227702-d1e4e7b5c232?q=80&w=1740')] bg-cover bg-center opacity-10"></div>
-      <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent to-black"></div>
+    <section className="relative py-28 bg-caldeira-800 overflow-hidden">
+      <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1556227702-d1e4e7b5c232?q=80&w=1740')] bg-cover bg-center opacity-20"></div>
+      <div className="absolute inset-0 bg-gradient-to-r from-caldeira-800 via-transparent to-caldeira-800"></div>
       
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
@@ -19,7 +19,7 @@ const HeroSection = () => {
             <span className="text-gold-500 block mb-2">Terceirização</span> 
             de Cosméticos Profissionais
           </h1>
-          <p className="text-xl text-gray-300 mb-8 leading-relaxed">
+          <p className="text-xl text-gray-200 mb-8 leading-relaxed">
             Transforme suas ideias em produtos de alta qualidade. Nossa estrutura completa 
             cuida de todo o processo, da formulação à entrega.
           </p>

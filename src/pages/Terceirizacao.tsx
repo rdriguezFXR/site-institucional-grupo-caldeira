@@ -17,7 +17,7 @@ const Terceirizacao = () => {
   }, []);
 
   return (
-    <div className="flex flex-col min-h-screen bg-black">
+    <div className="flex flex-col min-h-screen bg-white dark:bg-caldeira-950">
       <Header />
       <main className="flex-grow">
         <HeroSection />

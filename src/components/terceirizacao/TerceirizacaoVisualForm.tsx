@@ -17,7 +17,7 @@ const TerceirizacaoVisualForm = () => {
 
   return (
     <>
-      <Card className="bg-white/90 dark:bg-white/10 backdrop-blur-sm border border-gold-200 dark:border-gold-500/30 shadow-lg">
+      <Card className="bg-white dark:bg-white/10 backdrop-blur-sm border border-gray-200 dark:border-gold-500/30 shadow-lg">
         <CardContent className="p-6">
           <Form {...form}>
             <form onSubmit={form.handleSubmit(handleSubmitQuote)} className="space-y-8">
