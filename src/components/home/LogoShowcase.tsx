@@ -40,22 +40,7 @@ const LogoShowcase = () => {
         </motion.div>
 
         <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12 lg:gap-16">
-          {partnerLogos.map(logo => <motion.div key={logo.id} initial={{
-          opacity: 0,
-          y: 20
-        }} whileInView={{
-          opacity: 1,
-          y: 0
-        }} transition={{
-          duration: 0.5,
-          delay: logo.id * 0.1
-        }} viewport={{
-          once: true
-        }} className="w-[140px] md:w-[160px] lg:w-[180px] h-16 flex justify-center items-center">
-              <div className="w-full h-full flex items-center justify-center">
-                
-              </div>
-            </motion.div>)}
+          {partnerLogos.map(logo => {})}
         </div>
       </div>
 
